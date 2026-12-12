@@ -48,3 +48,13 @@ def test_duplicate_ids_and_invalid_alpha_rejected():
         QueryTesseraIndex([Chunk("a", "d", "A"), Chunk("a", "d", "B")], [[1, 0], [0, 1]])
     with pytest.raises(ValueError):
         QueryTesseraIndex([Chunk("a", "d", "A")], [[1, 0]], alpha=2)
+
+
+def test_bad_metadata_never_invokes_embedding_provider():
+    def embed(texts):
+        pytest.fail("Invalid metadata must not incur an embedding call")
+    with pytest.raises(ValueError):
+        QueryTesseraIndex.from_texts([Chunk("a", "d", "A")],
+            [QueryView("Question", "other", ("a",))], embed=embed)
+    with pytest.raises(ValueError):
+        QueryTesseraIndex.from_texts([Chunk("a", "d", "A")], [], embed=embed, alpha=2)

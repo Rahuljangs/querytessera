@@ -27,3 +27,4 @@ jobs:
           /tmp/wheel-test/bin/pip install dist/*.whl
           cd /tmp
           /tmp/wheel-test/bin/python "$GITHUB_WORKSPACE/examples/demo.py"
+          /tmp/wheel-test/bin/python "$GITHUB_WORKSPACE/examples/retrieve.py"

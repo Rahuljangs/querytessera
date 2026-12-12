@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from collections.abc import Callable, Sequence
 import numpy as np
 
-from ._validation import identifiers
+from ._validation import identifiers, support_links, weight
 from .vectors import normalize_rows, supported_centroid
 from .ranking import cosine_scores, top_k
 
@@ -58,7 +58,6 @@ class QueryTesseraIndex:
         views = tuple(views)
         if any(not isinstance(v, QueryView) or not isinstance(v.text, str) or not v.text.strip() for v in views):
             raise ValueError("views must contain QueryView objects with nonempty text")
-        from ._validation import weight
         alpha = weight(alpha, "alpha", maximum=1)
         if views:
             if view_vectors is None:
@@ -83,8 +82,17 @@ class QueryTesseraIndex:
         caller. No text is sent anywhere unless your supplied function does so.
         """
         chunks, views = tuple(chunks), tuple(views)
-        if not chunks:
-            raise ValueError("chunks must be nonempty")
+        if not chunks or any(not isinstance(c, Chunk) for c in chunks):
+            raise ValueError("chunks must be a nonempty sequence of Chunk objects")
+        if any(not isinstance(c.text, str) or not c.text.strip() for c in chunks):
+            raise ValueError("source text must be nonempty")
+        if any(not isinstance(v, QueryView) or not isinstance(v.text, str) or not v.text.strip() for v in views):
+            raise ValueError("views must contain QueryView objects with nonempty text")
+        ids = identifiers([c.id for c in chunks], len(chunks), "chunk IDs")
+        owners = identifiers([c.document_id for c in chunks], len(chunks), "document IDs")
+        question_owners = identifiers([v.document_id for v in views], len(views), "question document IDs")
+        support_links(ids, owners, question_owners, [v.support_ids for v in views])
+        alpha = weight(alpha, "alpha", maximum=1)
         vectors = normalize_rows(embed([c.text for c in chunks] + [v.text for v in views]))
         if len(vectors) != len(chunks) + len(views):
             raise ValueError("embed must return one vector per text in input order")

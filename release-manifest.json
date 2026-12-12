@@ -5,13 +5,13 @@
   "files": [
     {
       "path": ".github/workflows/release.yml",
-      "bytes": 1140,
-      "sha256": "04e0a1bd41bebe787b30ffd31f01111690c17705c987611102ac22aa2f819afc"
+      "bytes": 1218,
+      "sha256": "f536a604e0a83b9940ed957fbeb2c68cf064815b8885b375c3a08fd381522054"
     },
     {
       "path": ".github/workflows/tests.yml",
-      "bytes": 833,
-      "sha256": "27432f2ddda70f7c0d45897f17aa8350d385d8f4efff2a79505545c9b84dd094"
+      "bytes": 911,
+      "sha256": "6a9c4a45a1193e552e45a5132967927175ccf3ed99db82c1cee32282ccccc0d3"
     },
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9976,
-      "sha256": "296ca6562820aa844b9f81b6339313fe64fda0a0312227f07687bf2af83c2cac"
+      "bytes": 10028,
+      "sha256": "e7947c92c59128784d88b718752f6d594729de7d4263ae4f926049480b638ce5"
     },
     {
       "path": "SECURITY.md",
@@ -89,6 +89,11 @@
       "sha256": "120ff6c0153f2fe208f33b79d6ef501a13ac695062cb6ef91d016573c2c0e8df"
     },
     {
+      "path": "examples/retrieve.py",
+      "bytes": 596,
+      "sha256": "460be48fee5fb679381278405bc677544eb875fdb22f33b74dc5c160410cf733"
+    },
+    {
       "path": "prompts/generate-query-views.md",
       "bytes": 2505,
       "sha256": "fbbc65082323fb48090a6d8e70028118686c0ba2475aab9a291dcc5d7e89edae"
@@ -115,8 +120,8 @@
     },
     {
       "path": "scripts/package_release.py",
-      "bytes": 6155,
-      "sha256": "56919ce5b2f206ed6d46fd736e56d4634a8e4c431c4c23d74252857f2fe71044"
+      "bytes": 6183,
+      "sha256": "ffb216dddbd58ea597dbe3612dccce24c724f0d1fc9cfa3dcaa7ae63935a322d"
     },
     {
       "path": "scripts/plot_results.py",
@@ -135,8 +140,8 @@
     },
     {
       "path": "src/querytessera/index.py",
-      "bytes": 4620,
-      "sha256": "feafc77d0418561cd99e5029d031e4e215d779cf29d18120d2b87843d10e12e4"
+      "bytes": 5434,
+      "sha256": "8d539b1181ca223f20c26ec5ca860728b04ea70801370249200951e7dff6e270"
     },
     {
       "path": "src/querytessera/metrics.py",
@@ -155,8 +160,8 @@
     },
     {
       "path": "tests/test_index.py",
-      "bytes": 2203,
-      "sha256": "0e403b50eb93a17b47e81fc1c79245fa22519cdcadd4a142b4d4444ca6cc4b28"
+      "bytes": 2645,
+      "sha256": "a780698e3feacb2761b3ce4a13b7d69176c1d2bb29f39c5e928c0c9f95da9a3b"
     },
     {
       "path": "tests/test_metrics.py",

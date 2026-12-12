@@ -114,7 +114,7 @@ See the [complete fictional example](https://github.com/Rahuljangs/querytessera/
 - [Evaluation](https://github.com/Rahuljangs/querytessera/blob/main/docs/evaluation.md): how to freeze a fair comparison and distinguish retrieval from answer quality.
 - [Generation template](https://github.com/Rahuljangs/querytessera/blob/main/prompts/generate-query-views.md): a generic source-grounded prompt for future experiments.
 - [Related work](https://github.com/Rahuljangs/querytessera/blob/main/docs/related-work.md): Doc2Query, HyDE, ColBERT and RAPTOR.
-- [Aggregate data](results/): machine-readable counts, paired comparisons and limitations.
+- [Aggregate data](https://github.com/Rahuljangs/querytessera/tree/main/results): machine-readable counts, paired comparisons and limitations.
 - [Release notes](https://github.com/Rahuljangs/querytessera/blob/main/docs/release-notes.md): confidentiality, reproducibility, cost and licensing scope.
 - [Contribution guide](https://github.com/Rahuljangs/querytessera/blob/main/CONTRIBUTING.md) and [data boundaries](https://github.com/Rahuljangs/querytessera/blob/main/SECURITY.md): how to extend the research without including restricted material.
 
