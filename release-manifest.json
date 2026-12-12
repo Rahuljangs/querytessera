@@ -4,9 +4,14 @@
   "manifest_excludes_itself": true,
   "files": [
     {
+      "path": ".github/workflows/release.yml",
+      "bytes": 1140,
+      "sha256": "04e0a1bd41bebe787b30ffd31f01111690c17705c987611102ac22aa2f819afc"
+    },
+    {
       "path": ".github/workflows/tests.yml",
-      "bytes": 507,
-      "sha256": "769d04a2e142778e8a83dc4879e38b329266430301ca7478e54ea1f58c74a896"
+      "bytes": 833,
+      "sha256": "27432f2ddda70f7c0d45897f17aa8350d385d8f4efff2a79505545c9b84dd094"
     },
     {
       "path": ".gitignore",
@@ -19,9 +24,19 @@
       "sha256": "e18fdaea4f2fa9ba87f8a808bf6fab8593ed42d262e8de5418f8538eb0e334dd"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1082,
+      "sha256": "f04cd684ccf460bf947bae4dafbc0adfb415018e85ec4d9473e48631976e8ab5"
+    },
+    {
+      "path": "MANIFEST.in",
+      "bytes": 128,
+      "sha256": "4e4d07be440620d492804db86bcefd906fd9360dfa148d6a2470fc6a7a7b7b0e"
+    },
+    {
       "path": "README.md",
-      "bytes": 7763,
-      "sha256": "bfaf3b98c07557a27c28b8e52877432ac7826838802f7e2cf833ef38a3234795"
+      "bytes": 9976,
+      "sha256": "296ca6562820aa844b9f81b6339313fe64fda0a0312227f07687bf2af83c2cac"
     },
     {
       "path": "SECURITY.md",
@@ -60,8 +75,8 @@
     },
     {
       "path": "docs/release-notes.md",
-      "bytes": 3771,
-      "sha256": "51f81506483e4ac54147151568d95065fe5f53f76677e36f67d8ccc2ce772819"
+      "bytes": 3699,
+      "sha256": "0a2d687d42616ca3c53ddec9e43c960e0b00640ad197dbeb66f7d192c22615e2"
     },
     {
       "path": "docs/results.md",
@@ -80,8 +95,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 506,
-      "sha256": "6d8f320eadecced1a7ef3cbef6bc449ce35150f7ab00ab62a5e5e2d19f9fe2dc"
+      "bytes": 1135,
+      "sha256": "a7a33b0eaabcf6a028f0be399d75a66176017475658419b7918ba2d1de22f017"
     },
     {
       "path": "results/private-agent.json",
@@ -100,8 +115,8 @@
     },
     {
       "path": "scripts/package_release.py",
-      "bytes": 6036,
-      "sha256": "57acd103a4a9212da90c2bed066ccb8b85e28a93882169feb597177a75e8a3a7"
+      "bytes": 6155,
+      "sha256": "56919ce5b2f206ed6d46fd736e56d4634a8e4c431c4c23d74252857f2fe71044"
     },
     {
       "path": "scripts/plot_results.py",
@@ -110,13 +125,18 @@
     },
     {
       "path": "src/querytessera/__init__.py",
-      "bytes": 577,
-      "sha256": "f7917ca8e7146042cf83d25075f54b14ec36af4a8b4cf2dbb9819fddcb78d294"
+      "bytes": 703,
+      "sha256": "36ac8c846802c4f77f2b7d56ff0ce6b6e916436f6f32155c62d7459509dff4d2"
     },
     {
       "path": "src/querytessera/_validation.py",
       "bytes": 3812,
       "sha256": "06719443d181c572ead09a373a7c8859961222a9f585b615ddafe0978af97ccb"
+    },
+    {
+      "path": "src/querytessera/index.py",
+      "bytes": 4620,
+      "sha256": "feafc77d0418561cd99e5029d031e4e215d779cf29d18120d2b87843d10e12e4"
     },
     {
       "path": "src/querytessera/metrics.py",
@@ -132,6 +152,11 @@
       "path": "src/querytessera/vectors.py",
       "bytes": 6151,
       "sha256": "cad1b6835e76c639fc7cf3f695a7480175340454a25c0cf06c83f5a8d12eb7e8"
+    },
+    {
+      "path": "tests/test_index.py",
+      "bytes": 2203,
+      "sha256": "0e403b50eb93a17b47e81fc1c79245fa22519cdcadd4a142b4d4444ca6cc4b28"
     },
     {
       "path": "tests/test_metrics.py",

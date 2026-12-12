@@ -1,6 +1,6 @@
 # What is in this release
 
-This is the **v0.1.0 private research preview**, prepared on 2026-12-12. The [GitHub repository](https://github.com/Rahuljangs/querytessera) and [release downloads](https://github.com/Rahuljangs/querytessera/releases/tag/v0.1.0) require repository access.
+Version **0.2.0** is the first PyPI release. It adds a small source-returning retrieval API, MIT licensing, wheel/source distributions and a trusted-publishing workflow to the earlier private 0.1.0 research preview.
 
 ## Included
 
@@ -20,13 +20,13 @@ The reference implementation reproduces the documented numerical mechanisms and 
 
 ## Validation of this package
 
-A clean editable installation, the offline demo and **71 tests** passed on Python 3.12 during package preparation, including overflow rejection for channel scores and stable nDCG with extreme finite grades. The support-linked formulas were also compared with independent numerical calculations. Aggregate denominators and paired transitions were checked, the chart was visually inspected, and the archive was compared with its file manifest. [GitHub Actions](https://github.com/Rahuljangs/querytessera/actions) runs the tests, demo and package checks on Python 3.10 and 3.12 for each push; consult the run for the commit you download.
+The original private preview passed 71 tests on Python 3.12, including overflow rejection for channel scores and stable nDCG with extreme finite grades. The support-linked formulas were also compared with independent numerical calculations. Aggregate denominators and paired transitions were checked, the chart was visually inspected, and the archive was compared with its file manifest. [GitHub Actions](https://github.com/Rahuljangs/querytessera/actions) runs the expanded tests, offline demo, manifest checks and installed-wheel verification for each push; consult the run for the commit you download.
 
 To regenerate the aggregate chart, install `.[plots]` and run `python scripts/plot_results.py`. Run `python scripts/package_release.py` to check the file set. To make a fresh archive outside the folder, use `python scripts/package_release.py --output ../querytessera-release.zip`; it refuses to overwrite an existing archive. Update the explicit approved-file list only after reviewing any new files.
 
 ## Publication details
 
-No software license has been assigned in this package. Choose a license you are authorized to grant before presenting it as open-source software. No employer endorsement or ownership statement is implied. The name is a project name, not a claim of scientific priority.
+The newly written reference implementation and accompanying documentation are MIT licensed. Third-party dependencies retain their own licenses. No employer endorsement or ownership statement is implied. The name is a project name, not a claim of scientific priority.
 
 The release checker catches known file classes and common sensitive patterns. It is an additional check, not proof that arbitrary future files are safe. New source material requires its own review. The accompanying ZIP contains only the files listed in its manifest; it contains no Git history or local environment.
 

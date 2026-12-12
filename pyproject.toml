@@ -1,14 +1,25 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "querytessera"
-version = "0.1.0"
+version = "0.2.0"
 description = "Document-owned query vectors for small, explicit retrieval experiments"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Rahul Jangir"}]
+keywords = ["rag", "retrieval", "embeddings", "query-expansion", "evidence"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+
+[project.urls]
+Homepage = "https://github.com/Rahuljangs/querytessera"
+Repository = "https://github.com/Rahuljangs/querytessera"
+Documentation = "https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md"
+Issues = "https://github.com/Rahuljangs/querytessera/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]

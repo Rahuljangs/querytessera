@@ -4,13 +4,13 @@
 
 QueryTessera is a small research toolkit for **query-aware retrieval**. The technique generates additional views of a document in the language of likely information needs, then uses those views to change how source chunks compete in vector search. This repository includes the numerical methods, a generation prompt and a fictional offline demo; connect your own generator and embedding provider for real documents.
 
-**[Try the offline demo](#run-the-reference-implementation) · [Architecture](docs/architecture.md) · [Results and limits](docs/results.md) · [Download the research package](https://github.com/Rahuljangs/querytessera/releases/tag/v0.1.0)**
+**[Try the offline demo](#run-the-reference-implementation) · [Architecture](https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md) · [Results and limits](https://github.com/Rahuljangs/querytessera/blob/main/docs/results.md) · [Download the research package](https://github.com/Rahuljangs/querytessera/releases/tag/v0.2.0)**
 
-Private research preview. Repository access is required to view or download this package. The included demo needs no API key or paid service.
+Install with `pip install querytessera`. MIT licensed, provider-neutral, and usable offline with your own vectors. The included demo needs no API key or paid service.
 
 The key distinction is **ownership versus support**: a question belongs to a document, but only particular chunks may answer it. Keeping that distinction made a measurable difference in our private sales presentation PDF experiments.
 
-<img src="assets/retrieval-results.svg" alt="On 400 fresh synthetic queries, top-six cited-support hits were 147 for flat cosine, 351 for document averaging, 361 for support-linked averaging, and 349 for a separate question channel. These are private retrieval observations, not human answer-accuracy scores." width="1100">
+<img src="https://raw.githubusercontent.com/Rahuljangs/querytessera/main/assets/retrieval-results.svg" alt="On 400 fresh synthetic queries, top-six cited-support hits were 147 for flat cosine, 351 for document averaging, 361 for support-linked averaging, and 349 for a separate question channel. These are private retrieval observations, not human answer-accuracy scores." width="1100">
 
 ## What worked
 
@@ -24,11 +24,11 @@ The strongest fresh-query retrieval gain was **+53.5 percentage points**, with *
 
 These are **author-reported local observations**, verified against retained experiment artifacts. The 400 questions were generated after the index transformation was frozen, but they concern the **same ten augmented PDFs**; different wording does not establish independent topics or unseen-document generalization. All **9,599 candidate chunks** remained in the search. The assistant suite was synthetic, locally run and AI-judged, not a production or human-certified accuracy estimate.
 
-There are meaningful boundaries. Averaging displaced evidence from untouched documents. A separate question channel reduced those regressions and improved first-place evidence, while losing some top-six coverage. On **BEIR SciFact**, flat cosine remained the best nDCG@10 arm. See the [complete results and regressions](docs/results.md).
+There are meaningful boundaries. Averaging displaced evidence from untouched documents. A separate question channel reduced those regressions and improved first-place evidence, while losing some top-six coverage. On **BEIR SciFact**, flat cosine remained the best nDCG@10 arm. See the [complete results and regressions](https://github.com/Rahuljangs/querytessera/blob/main/docs/results.md).
 
 ## The idea in one minute
 
-![QueryTessera: generate source-grounded query views, link them to supporting chunks, compare blended vectors or a separate question channel, and retrieve original evidence.](docs/diagrams/architecture.svg)
+![QueryTessera: generate source-grounded query views, link them to supporting chunks, compare blended vectors or a separate question channel, and retrieve original evidence.](https://raw.githubusercontent.com/Rahuljangs/querytessera/main/docs/diagrams/architecture.svg)
 
 1. **Understand the document.** Identify its purpose, audience tasks and material conditions.
 2. **Generate likely queries.** Match the task's query style using training data, while grounding each view in source evidence.
@@ -46,7 +46,38 @@ new_chunk_vector     = normalize((1 − alpha) × normalize(source_vector)
 
 The private experiment used `alpha = 0.5`. No-support chunks keep their original vectors. The synthetic questions guide retrieval; the assistant still receives original source evidence.
 
-For the separate channel, preserve the source vectors and add a margin between the best supporting query-view match and the best query-view match from another document. This keeps distinct views instead of compressing them all into one centroid. [Exact formulas and tradeoffs →](docs/architecture.md)
+For the separate channel, preserve the source vectors and add a margin between the best supporting query-view match and the best query-view match from another document. This keeps distinct views instead of compressing them all into one centroid. [Exact formulas and tradeoffs →](https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md)
+
+## Install and retrieve original evidence
+
+```bash
+python -m pip install querytessera
+```
+
+```python
+from querytessera import Chunk, QueryView, QueryTesseraIndex
+
+chunks = [
+    Chunk("battery", "manual", "The battery lasts eight hours."),
+    Chunk("screen", "manual", "The display measures six inches."),
+]
+views = [QueryView("How long can I use it?", "manual", ("battery",))]
+# Tiny fictional vectors: replace these with your embedding model's output.
+index = QueryTesseraIndex(chunks, [[1, 0], [0, 1]],
+                         views=views, view_vectors=[[1, 0]], alpha=0.5)
+for hit in index.search([1, 0], k=1):
+    print(hit.chunk.text, hit.score)
+```
+
+Use `QueryTesseraIndex.from_texts(chunks, views, embed=your_embedding_function)`
+to embed source text and query views in one call. The function accepts a list of
+strings and must return one vector per string in the same order. Embed live
+queries with the same model. Query generation and factual support validation
+remain your responsibility; the index always returns original evidence.
+
+This exact, in-memory index suits experiments and small corpora. For larger
+indexes, use the numerical transformations below with your own vector database.
+The API is pre-1.0; pin a version for reproducible experiments.
 
 ## Run the reference implementation
 
@@ -62,7 +93,7 @@ python examples/demo.py
 python -m pytest -q
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. GitHub authentication is required to clone this private repository; downloading and extracting the release ZIP is an alternative.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. To use the library without cloning, run `python -m pip install querytessera`.
 
 The demo uses **fictional hand-authored vectors**, makes no network calls and requires no model key. It demonstrates the numerical plumbing; it does not reproduce the private or public benchmark scores.
 
@@ -74,20 +105,20 @@ The package provides:
 - `document_question_channel_scores`: an explicit document-wide channel convenience variant.
 - `cosine_scores`, `top_k`, `evaluate_retrieval`: an exact baseline, deterministic ranking and explicit-label metrics.
 
-See the [complete fictional example](examples/demo.py) for input shapes and support links. The implementation is deliberately small and provider-neutral. Supply your own authorized sources, generation/embedding provider and vector storage. It has no ingestion service, database connector or production assistant integration.
+See the [complete fictional example](https://github.com/Rahuljangs/querytessera/blob/main/examples/demo.py) for input shapes and support links. The implementation is deliberately small and provider-neutral. Supply your own authorized sources, generation/embedding provider and vector storage. It has no ingestion service, database connector or production assistant integration.
 
 ## Explore the research
 
-- [Architecture](docs/architecture.md): mechanisms, equations, support links and integration boundaries.
-- [Results](docs/results.md): retrieval, downstream answers, hard filtering, evidence selection and public transfer.
-- [Evaluation](docs/evaluation.md): how to freeze a fair comparison and distinguish retrieval from answer quality.
-- [Generation template](prompts/generate-query-views.md): a generic source-grounded prompt for future experiments.
-- [Related work](docs/related-work.md): Doc2Query, HyDE, ColBERT and RAPTOR.
+- [Architecture](https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md): mechanisms, equations, support links and integration boundaries.
+- [Results](https://github.com/Rahuljangs/querytessera/blob/main/docs/results.md): retrieval, downstream answers, hard filtering, evidence selection and public transfer.
+- [Evaluation](https://github.com/Rahuljangs/querytessera/blob/main/docs/evaluation.md): how to freeze a fair comparison and distinguish retrieval from answer quality.
+- [Generation template](https://github.com/Rahuljangs/querytessera/blob/main/prompts/generate-query-views.md): a generic source-grounded prompt for future experiments.
+- [Related work](https://github.com/Rahuljangs/querytessera/blob/main/docs/related-work.md): Doc2Query, HyDE, ColBERT and RAPTOR.
 - [Aggregate data](results/): machine-readable counts, paired comparisons and limitations.
-- [Release notes](docs/release-notes.md): confidentiality, reproducibility, cost and licensing scope.
-- [Contribution guide](CONTRIBUTING.md) and [data boundaries](SECURITY.md): how to extend the research without including restricted material.
+- [Release notes](https://github.com/Rahuljangs/querytessera/blob/main/docs/release-notes.md): confidentiality, reproducibility, cost and licensing scope.
+- [Contribution guide](https://github.com/Rahuljangs/querytessera/blob/main/CONTRIBUTING.md) and [data boundaries](https://github.com/Rahuljangs/querytessera/blob/main/SECURITY.md): how to extend the research without including restricted material.
 
-The private documents, generated private questions, answers, traces and embeddings are withheld. The code is a newly written reference implementation; the historical proprietary harness is not distributed. No software license has been assigned yet.
+The private documents, generated private questions, answers, traces and embeddings are withheld. The code is a newly written reference implementation; the historical proprietary harness is not distributed. The reference implementation and documentation are available under the [MIT license](https://github.com/Rahuljangs/querytessera/blob/main/LICENSE). Third-party dependencies retain their own licenses.
 
 ## Why “QueryTessera”?
 

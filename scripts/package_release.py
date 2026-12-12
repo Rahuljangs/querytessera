@@ -17,6 +17,8 @@ SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cac
 # Add new files deliberately after reviewing their contents. A directory name
 # such as "results" is not sufficient to classify arbitrary JSON as public.
 APPROVED_FILES = {
+    "LICENSE", "MANIFEST.in", ".github/workflows/release.yml",
+    "src/querytessera/index.py", "tests/test_index.py",
     ".github/workflows/tests.yml", ".gitignore", "README.md", "pyproject.toml",
     "CONTRIBUTING.md", "SECURITY.md", "docs/diagrams/architecture.dot", "docs/diagrams/architecture.svg",
     "docs/architecture.md", "docs/evaluation.md", "docs/related-work.md",
