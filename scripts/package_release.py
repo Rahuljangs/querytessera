@@ -17,6 +17,14 @@ SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cac
 # Add new files deliberately after reviewing their contents. A directory name
 # such as "results" is not sufficient to classify arbitrary JSON as public.
 APPROVED_FILES = {
+    "examples/techqa/APACHE-2.0.txt", "examples/techqa/ATTRIBUTION.txt",
+    "examples/techqa/PROTOCOL.md", "examples/techqa/prepare_sources.py",
+    "examples/techqa/prepare.py", "examples/techqa/embed.py", "examples/techqa/evaluate.py",
+    "examples/techqa/replay.py", "examples/techqa/plot.py", "examples/techqa/test_evaluator.py",
+    "examples/techqa/snapshot.json", "examples/techqa/embeddings.npz",
+    "examples/techqa/embedding-provenance.json", "examples/techqa/generation-provenance.json",
+    "examples/techqa/freeze.json", "examples/techqa/dev_results.json", "examples/techqa/results.json",
+    "examples/techqa/requirements.txt", "examples/techqa/requirements-regenerate.txt",
     "examples/retrieve.py",
     "LICENSE", "MANIFEST.in", ".github/workflows/release.yml",
     "src/querytessera/index.py", "tests/test_index.py",
@@ -32,6 +40,15 @@ APPROVED_FILES = {
     "src/querytessera/vectors.py", "tests/test_metrics.py",
     "tests/test_ranking.py", "tests/test_support_links.py",
     "tests/test_vectors.py", "assets/retrieval-results.svg",
+}
+# This one reviewed binary contains only numeric public-document embeddings.
+# Keep the rest of the release text-only; arbitrary binary additions still fail.
+NUMERIC_ARCHIVES = {"examples/techqa/embeddings.npz": 8_000_000}
+# A literal example account in the SHA-pinned public IBM/NVIDIA source, not a
+# local user path. Preserve exact support quotes; permit only this one match.
+PUBLIC_SOURCE_MATCHES = {
+    "examples/techqa/snapshot.json": {"absolute-user-path": {"/home/joe/"}},
+    "scripts/package_release.py": {"absolute-user-path": {"/home/joe/"}},
 }
 PATTERNS = {
     "absolute-user-path": re.compile(r"/(?:Users|home)/[A-Za-z0-9_.-]+/"),
@@ -61,6 +78,22 @@ def approved_files():
         if any(part.startswith(".") and part not in {".github", ".gitignore"} for part in rel.parts):
             problems.append(f"{rel}: unexpected hidden file")
             continue
+        if rel.as_posix() in NUMERIC_ARCHIVES:
+            import numpy as np
+            if file.stat().st_size > NUMERIC_ARCHIVES[rel.as_posix()]:
+                problems.append(f"{rel}: numeric archive size limit exceeded")
+                continue
+            with np.load(file, allow_pickle=False) as arrays:
+                if set(arrays.files) != {"chunks", "views", "queries"}:
+                    problems.append(f"{rel}: unexpected numeric archive entries")
+                    continue
+                expected_rows = {"chunks": 2939, "views": 221, "queries": 60}
+                if any(arrays[k].dtype != np.float32 or arrays[k].shape != (n, 384)
+                       or not np.isfinite(arrays[k]).all() for k, n in expected_rows.items()):
+                    problems.append(f"{rel}: unexpected embedding dtype, shape or values")
+                    continue
+            files.append((rel.as_posix(), file.read_bytes()))
+            continue
         if file.stat().st_size > 1_000_000:
             problems.append(f"{rel}: exceeds the text-only release size limit")
             continue
@@ -71,7 +104,9 @@ def approved_files():
             problems.append(f"{rel}: non-text content")
             continue
         for name, pattern in PATTERNS.items():
-            if pattern.search(content):
+            matches = {match.group(0) for match in pattern.finditer(content)}
+            allowed = PUBLIC_SOURCE_MATCHES.get(rel.as_posix(), {}).get(name, set())
+            if matches - allowed:
                 problems.append(f"{rel}: {name}")
         if file.suffix == ".json":
             json.loads(content, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
@@ -98,7 +133,7 @@ def main():
     files = approved_files()
     manifest = {
         "project": "QueryTessera",
-        "scope": "Generic reference code, fictional example and aggregate-only research results",
+        "scope": "Generic code, fictional examples, aggregate historical results and a public TechQA case study with numeric embeddings",
         "manifest_excludes_itself": True,
         "files": [{"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for rel, data in files],
     }

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-12T18:50:19.133337+00:00",
+  "hashes": {
+    "data_sha256": "b1b41aebaafe69d2845649aa657d50e3d145868b877efa05c359a357e344278f",
+    "embeddings_sha256": "93d6a45859210285e2148743ffbe05d04596ec564becffedd614cdb7887e35a7",
+    "evaluator_sha256": "598b877bb3bad0a15128352448593a6b280bc3d036e650c125ba0faae75f2d8a"
+  },
+  "dependencies": {
+    "querytessera": "0.2.0",
+    "numpy": "2.5.5",
+    "rank-bm25": "0.2.2"
+  },
+  "settings": {
+    "alpha_grid": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "selection_metric": "development support_hit5",
+    "selection_tie_break": "smallest alpha",
+    "question_channel_beta": 1.0,
+    "rrf_k": 60,
+    "rrf_inputs": [
+      "dense",
+      "bm25"
+    ],
+    "rrf_support_linked_inputs": [
+      "support_linked",
+      "bm25"
+    ],
+    "rrf_weights": [
+      1.0,
+      1.0
+    ],
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_tokenizer": "Unicode lowercase regex \\w+; no stemming or stopword removal",
+    "ranking_tie_break": "string chunk ID ascending",
+    "bootstrap_seed": 20261213,
+    "bootstrap_draws": 2000,
+    "bootstrap_unit": "query document_id; sample whole clusters with replacement",
+    "primary_endpoint": "support_hit5",
+    "denominator": "all queries, including queries with empty support_ids"
+  },
+  "implementation_sha256": {
+    "querytessera/__init__.py": "36ac8c846802c4f77f2b7d56ff0ce6b6e916436f6f32155c62d7459509dff4d2",
+    "querytessera/_validation.py": "06719443d181c572ead09a373a7c8859961222a9f585b615ddafe0978af97ccb",
+    "querytessera/index.py": "8d539b1181ca223f20c26ec5ca860728b04ea70801370249200951e7dff6e270",
+    "querytessera/metrics.py": "2b4a4a7343e67aebfdb5d8778041fa55aaddb32d92369f3468cfd76eb3fe5dea",
+    "querytessera/ranking.py": "30f6ca6197bea707beb21a74b6fb5ac6751dc4b02609ce3825c62cc382d7f019",
+    "querytessera/vectors.py": "cad1b6835e76c639fc7cf3f695a7480175340454a25c0cf06c83f5a8d12eb7e8"
+  },
+  "selected_alpha": 0.25,
+  "development_grid": {
+    "0.25": {
+      "support_hit1": 0.5,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6481481481481481,
+      "document_hit_at_chunk5": 1.0
+    },
+    "0.5": {
+      "support_hit1": 0.5833333333333334,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6759259259259259,
+      "document_hit_at_chunk5": 1.0
+    },
+    "0.75": {
+      "support_hit1": 0.5833333333333334,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6805555555555555,
+      "document_hit_at_chunk5": 1.0
+    }
+  }
+}

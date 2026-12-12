@@ -1,0 +1,312 @@
+{
+  "generation": "Source-only Codex agents; fixed published bank supports exact replay; generative model snapshot is not reported by the runtime",
+  "not_human_review": true,
+  "authors": [
+    {
+      "source_packet": "packet-dev.json",
+      "source_packet_sha256": "8965b240fbfdcd28bdb289e5bccdaca98d84811a1aa8381a073fa1b13ca5d352",
+      "authoring": "Codex agent, source-only question-view authoring",
+      "model": "not reported by runtime",
+      "external_api_calls": 0,
+      "incremental_external_api_cost_usd": 0,
+      "protocol": "Up to two realistic symptom/goal or procedure/constraint questions per substantive chunk; maximum twelve per document. Include necessary product/version, no unsupported presuppositions, no title copying or keyword lists. Skip navigation/link-only content. Each view cites one chunk and an exact support substring.",
+      "excluded_inputs": [
+        "evaluation queries",
+        "evaluation answers",
+        "retrieval scores",
+        "other generation banks"
+      ],
+      "review": "Author semantic self-review and exact-substring/ownership/cap validation; not independent human validation.",
+      "view_count": 67,
+      "document_count": 12,
+      "supported_chunk_count": 43
+    },
+    {
+      "source_packet": "packet-test-a.json",
+      "source_packet_sha256": "995ceeefbf43da7367749bf13aada33a4c0d82e4c1434d64922b23b9f56975c0",
+      "generation_method": "Codex agent",
+      "prompt_summary": "Blind index-time source-only augmentation: read all 137 chunks in 18 documents; create up to two distinct, answerable technical-support questions per substantive chunk and at most twelve per document; attach exactly one supporting chunk ID and an exact source substring; skip navigation, malformed list-only tables, copyright, links and redundant overlap; preserve product, version and other qualifications; do not use queries, answers, retrieval results or scores.",
+      "semantic_self_review_performed": true,
+      "semantic_self_review_checks": [
+        "Each question is answerable using its cited chunk.",
+        "Product and version qualifiers are preserved when supplied and needed.",
+        "No speculative remedies or unsupported end-to-end procedures were introduced.",
+        "Questions are distinct across overlapping chunks.",
+        "Long guides are capped at twelve views per document.",
+        "Flattened Datacap table cells with unclear column mapping were skipped.",
+        "Historical security and compatibility claims are posed in the context of the supplied bulletin or product version."
+      ],
+      "paid_API_cost": 0,
+      "exact_model": "not reported",
+      "all_source_documents_read": true,
+      "source_document_count": 18,
+      "source_chunk_count": 137,
+      "source_read_batches": "Documents 0-3, 4-9, scripting guide 0-14 and 15-29, documents 11-15, document 16, Datacap 0-21 and 22-42.",
+      "question_view_count": 93,
+      "supporting_chunk_count": 61,
+      "views_per_document": {
+        "swg21330011.txt": 3,
+        "swg21419540.txt": 2,
+        "swg21500040.txt": 2,
+        "swg21580830.txt": 3,
+        "swg21608473.txt": 5,
+        "swg21615427.txt": 5,
+        "swg21641516.txt": 11,
+        "swg21648471.txt": 2,
+        "swg21653905.txt": 6,
+        "swg21959588.txt": 3,
+        "swg21960062.txt": 12,
+        "swg21988389.txt": 2,
+        "swg21989702.txt": 3,
+        "swg21995099.txt": 7,
+        "swg21998663.txt": 4,
+        "swg22010090.txt": 8,
+        "swg24042191.txt": 9,
+        "swg27035841.txt": 6
+      },
+      "mechanical_validation": {
+        "all_ids_valid": true,
+        "all_quotes_exact_substrings": true,
+        "all_document_ids_match_support": true,
+        "single_support_per_view": true,
+        "max_views_per_chunk": 2,
+        "max_views_per_document": 12,
+        "duplicate_question_texts": 0
+      },
+      "only_source_input_used": "packet-test-a.json",
+      "output_bank_sha256": "b6b663004ff03ed8757b4ebc3e8fab566795b095441276a607dd077d987576c7"
+    },
+    {
+      "packet_filename": "packet-test-b.json",
+      "packet_sha256": "bf7cc759adf688f9a85466c0090a8e5ab42683419e40fe5a46e9d659aa7e1a8e",
+      "generation_method": "Codex agent generation from source-only document chunks",
+      "model": "not reported by runtime",
+      "external_api_cost_usd": 0,
+      "prompt_summary": "For each substantive source chunk, create up to two distinct realistic technical-support questions: symptom or goal in natural wording, and procedure or constraint. Include needed product and version context. Cite exactly one supporting chunk and an exact evidence substring. Skip navigation, links-only content, unsupported specifics and duplicate overlapping passages. Maximum twelve views per document. Do not inspect evaluation queries, answers or retrieval results.",
+      "bank_sha256": "10682e15fc1fa11f33831ef16b1026e6570a70cd403fc8919ccd620bb56d6bb7",
+      "source_documents": 18,
+      "source_chunks": 66,
+      "views": 61,
+      "views_by_document": {
+        "swg21431301.txt": 2,
+        "swg21452870.txt": 2,
+        "swg21606028.txt": 2,
+        "swg21639640.txt": 4,
+        "swg21642839.txt": 3,
+        "swg21684407.txt": 2,
+        "swg21696179.txt": 2,
+        "swg21701910.txt": 2,
+        "swg21959723.txt": 2,
+        "swg21972146.txt": 5,
+        "swg21979066.txt": 3,
+        "swg21984588.txt": 3,
+        "swg21991890.txt": 2,
+        "swg22000947.txt": 2,
+        "swg22002063.txt": 4,
+        "swg22007002.txt": 12,
+        "swg24031674.txt": 3,
+        "swg24042656.txt": 6
+      },
+      "validation": {
+        "unique_questions": true,
+        "known_support_ids": true,
+        "same_document_support": true,
+        "exact_support_quotes": true,
+        "max_two_views_per_chunk": true,
+        "max_twelve_views_per_document": true,
+        "all_eighteen_documents_covered": true,
+        "semantic_source_review_all_views": true
+      },
+      "omissions": "Skipped repetitive overlap, cross-reference boilerplate, navigation, incomplete instructions whose missing images contained details, and links-only spans. For the long Java SDK bulletin, selected practical scope and remediation questions within the twelve-view cap.",
+      "data_access_boundary": "During bank generation only packet-test-b.json was read. No query, answer, score or data.json artifacts were read.",
+      "limitations": "Questions are agent-generated indexing aids, not independent human relevance judgments. The supplied documents describe historical software releases. Evidence anchors should be reviewed with their complete cited chunks.",
+      "source_packet": "packet-test-b.json"
+    }
+  ],
+  "independent_reviews": [
+    {
+      "review_type": "Independent agent semantic source review; objections only, not human validation",
+      "bank_file": "bank-dev.json",
+      "bank_sha256": "6b99ce98617a87e098f18a151e4d62697b68d113ed87cce607bc5cedab4afc3f",
+      "packet_file": "packet-dev.json",
+      "packet_sha256": "8965b240fbfdcd28bdb289e5bccdaca98d84811a1aa8381a073fa1b13ca5d352",
+      "views_reviewed": 67,
+      "structural_validation": "All67 have one known same-document support ID, exact source substring, unique question, <=2views/chunk and <=12views/document.",
+      "objections": [
+        {
+          "view_index_zero_based": 26,
+          "view_text": "After configuring the ITCAM collector, which JBoss startup scripts should be run from the command line?",
+          "support_id": "swg21967756.txt:0001",
+          "severity": "minor_scope",
+          "issue": "The preceding source chunk conditions this startup procedure on JBoss AS7.1 or EAP6.1.0/6.2.0/6.3.0 and applying the latest patch first. The generated question omits the documented scope and can read as a generic instruction for all JBoss versions. The cited continuation chunk does contain the requested script names.",
+          "recommendation": "Qualify the question as applying to the JBoss configurations covered by this technote, or remove this view; do not invent additional version support."
+        },
+        {
+          "view_index_zero_based": 39,
+          "view_text": "Which API Connect versions are affected by the Java Runtime issues in the September 2017 bulletin?",
+          "support_id": "swg22008382.txt:0001",
+          "severity": "minor_evidence_scope",
+          "issue": "September2017 is the document publication date in chunk0003, but that date is absent from the single cited chunk0001. The affected-version answer itself is supported. The extra date qualifier is unnecessary for the question.",
+          "recommendation": "Remove September2017 from the question, retaining the Java Runtime vulnerability context."
+        },
+        {
+          "view_index_zero_based": 58,
+          "view_text": "How can I approximate UML do-activity behavior in a Rhapsody 8.0 state when there is no native implementation?",
+          "support_id": "swg27040251.txt:0007",
+          "severity": "minor_presupposition",
+          "issue": "The cited chunk says that do-activity can be implemented using entry and exit actions. It does not explicitly establish the generated question's additional presupposition that there is no native implementation.",
+          "recommendation": "Use: How can I implement UML do-activity behavior using state actions in a Rational Rhapsody8.0 statechart?"
+        }
+      ],
+      "blocking_unsupported_answer_findings": 0,
+      "design_claim_limit": {
+        "assessment": "Augmenting48selecteddocuments out of496 is a selective augmentation case study, not evidence of average improvement across all496documents or deployment-wide query traffic.",
+        "required_reporting": "Report the36held-outqueries targeting augmenteddocuments separately from12untouched-document witnessqueries. State48of496documents received source-only views (12development plus36held-outtargetdocuments); the496-document corpus remains the retrieval candidate set. Do not present the augmented-cohort score as corpus-wide recall or broad superiority.",
+        "additional_limit": "A twelve-query witness cohort has little power to rule out ranking displacement elsewhere. Source-only transductive indexing is legitimate, but knowing and selecting which documents receive augmentation conditions the evaluation. The held-out documents being different from development documents does not mean the index never saw those documents."
+      },
+      "inputs_read_for_review": [
+        "packet-dev.json",
+        "bank-dev.json"
+      ],
+      "evaluation_questions_answers_or_scores_read": false,
+      "mutated_bank": false
+    },
+    {
+      "review_type": "Independent agent review of every question against its complete cited source chunk; objections only, not human validation",
+      "bank_file": "bank-test-a.json",
+      "bank_sha256": "b6b663004ff03ed8757b4ebc3e8fab566795b095441276a607dd077d987576c7",
+      "packet_file": "packet-test-a.json",
+      "packet_sha256": "995ceeefbf43da7367749bf13aada33a4c0d82e4c1434d64922b23b9f56975c0",
+      "views_reviewed": 93,
+      "documents_reviewed": 18,
+      "structural_validation": {
+        "single_support_id": true,
+        "known_same_document_support": true,
+        "exact_quotes": true,
+        "unique_questions": true,
+        "max_two_per_chunk": true,
+        "max_twelve_per_document": true
+      },
+      "objections": [
+        {
+          "view_index_zero_based": 22,
+          "view_text": "What bpmdc options collect three thread dumps from a BPM application server at 60-second intervals?",
+          "support_id": "swg21641516.txt:0001",
+          "severity": "minor_version_scope",
+          "issue": "The command example is fully supported by cited chunk0001, but the generated question names generic BPM. Source chunk0002 says Dump collection and its server-connection options were added in8.5.5; the document title itself says8.5. Explicit scope would avoid suggesting that all8.5 maintenance levels support these options.",
+          "recommendation": "Qualify the question with BPM8.5.5. Keep the same command-example support chunk; the requested option values are fully present there.",
+          "additional_scope_evidence_id": "swg21641516.txt:0002",
+          "additional_scope_evidence": "Server Connection options added in 8.5.5 Required for -type=Dump"
+        }
+      ],
+      "blocking_unsupported_answer_findings": 0,
+      "summary": "All93 requested answers are present in their cited source chunks. No incorrect versions, invented procedures, or unsupported causal mechanisms found; one optional explicit-version qualification recorded.",
+      "inputs_read": [
+        "bank-test-a.json",
+        "packet-test-a.json"
+      ],
+      "evaluation_questions_answers_or_scores_read": false,
+      "mutated_bank": false
+    },
+    {
+      "scope": "Independent source-only semantic review of all 61 generated views and their cited complete chunks; no evaluation queries, answers or retrieval results read.",
+      "reviewer": "Codex eval_audit agent; independent from test-b bank author; not a human review",
+      "packet_sha256": "bf7cc759adf688f9a85466c0090a8e5ab42683419e40fe5a46e9d659aa7e1a8e",
+      "reviewed_bank_sha256": "10682e15fc1fa11f33831ef16b1026e6570a70cd403fc8919ccd620bb56d6bb7",
+      "views_reviewed": 61,
+      "documents": 18,
+      "cited_chunks": 37,
+      "mechanical_validation": {
+        "all_ids_exist": true,
+        "all_document_owners_match": true,
+        "all_quotes_exact_substrings": true,
+        "max_views_per_document": 12,
+        "max_views_per_chunk": 2
+      },
+      "findings": [
+        {
+          "view_index": 50,
+          "severity": "minor wording correction before freeze",
+          "document_id": "swg22007002.txt",
+          "support_ids": [
+            "swg22007002.txt:0018"
+          ],
+          "issue": "The question says require a supported upgrade, whereas the source recommends upgrading and lists no workaround. Preserve the recommendation strength.",
+          "suggested_text": "If our WebSphere version is no longer supported, does the July 2017 Java SDK bulletin offer a workaround or recommend a supported upgrade?"
+        }
+      ],
+      "remaining_material_support_objections": 0,
+      "general_limitations": [
+        "The sources are historical product support documents. Source-faithful generated views do not establish current support policies or current security remediation.",
+        "Exact support quotes are anchors; factual support was checked in the full cited chunk.",
+        "This review checks question-bank grounding, not evaluation labels or retrieval performance."
+      ]
+    }
+  ],
+  "corrections_before_any_retrieval_scoring": [
+    {
+      "bank": "dev",
+      "view_index": 26,
+      "original_bank_sha256": "6b99ce98617a87e098f18a151e4d62697b68d113ed87cce607bc5cedab4afc3f",
+      "before": "After configuring the ITCAM collector, which JBoss startup scripts should be run from the command line?",
+      "after": "For the JBoss configurations covered by this ITCAM technote, which startup scripts should be run from the command line after configuring the collector?",
+      "reason": "Independent source-only grounding review, before any retrieval scoring"
+    },
+    {
+      "bank": "dev",
+      "view_index": 39,
+      "original_bank_sha256": "6b99ce98617a87e098f18a151e4d62697b68d113ed87cce607bc5cedab4afc3f",
+      "before": "Which API Connect versions are affected by the Java Runtime issues in the September 2017 bulletin?",
+      "after": "Which API Connect versions are affected by the Java Runtime vulnerabilities described in this bulletin?",
+      "reason": "Independent source-only grounding review, before any retrieval scoring"
+    },
+    {
+      "bank": "dev",
+      "view_index": 58,
+      "original_bank_sha256": "6b99ce98617a87e098f18a151e4d62697b68d113ed87cce607bc5cedab4afc3f",
+      "before": "How can I approximate UML do-activity behavior in a Rhapsody 8.0 state when there is no native implementation?",
+      "after": "How can I implement UML do-activity behavior using state actions in a Rational Rhapsody 8.0 statechart?",
+      "reason": "Independent source-only grounding review, before any retrieval scoring"
+    },
+    {
+      "bank": "test-b",
+      "view_index": 50,
+      "original_bank_sha256": "10682e15fc1fa11f33831ef16b1026e6570a70cd403fc8919ccd620bb56d6bb7",
+      "before": "If our WebSphere version is no longer supported, does the July 2017 Java SDK bulletin offer a workaround or require a supported upgrade?",
+      "after": "If our WebSphere version is no longer supported, does the July 2017 Java SDK bulletin offer a workaround or recommend a supported upgrade?",
+      "reason": "Independent source-only grounding review, before any retrieval scoring"
+    },
+    {
+      "bank": "test-a",
+      "view_index": 22,
+      "original_bank_sha256": "b6b663004ff03ed8757b4ebc3e8fab566795b095441276a607dd077d987576c7",
+      "before": "What bpmdc options collect three thread dumps from a BPM application server at 60-second intervals?",
+      "after": "Which -count and -interval values does this BPM collector example use to collect three thread dumps one minute apart?",
+      "reason": "Scope the question to the cited command example, not all BPM versions; source-only independent review before scoring"
+    }
+  ],
+  "final_bank_counts": {
+    "dev": 67,
+    "test-a": 93,
+    "test-b": 61
+  },
+  "final_bank_sha256": {
+    "dev": "756155dbe38794e05bcf227e6a85f27fcf2bad71d91bc2e412d4e9b28c19b954",
+    "test-a": "4f1791f99c39f3e631953b2c54c8d5597dd9fe74b829454f2d51a4c917b35d97",
+    "test-b": "499dafef7ca3d8ac3044516313752b4f6588e2ceb5afd720cb90937892fe0b50"
+  },
+  "cost": {
+    "scope": "Additional external API spending for the 2026-12-13 public notebook and article",
+    "user_ceiling_usd": 50,
+    "paid_external_api_usd": 0,
+    "external_api_calls": 0,
+    "generation": "Codex source-only agents",
+    "embeddings": "Local CPU BAAI/bge-small-en-v1.5",
+    "excluded_costs": [
+      "existing Codex subscription or agent usage: billing not exposed",
+      "local electricity",
+      "engineering time"
+    ],
+    "note": "No paid provider key has been accessed. Historical SciFact costs are separate retained experiments; no additional charge from this study."
+  }
+}

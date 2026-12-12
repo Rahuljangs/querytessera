@@ -1,5 +1,5 @@
 include LICENSE README.md
 recursive-include src *.py
 recursive-include tests *.py
-recursive-include examples *.py
+recursive-include examples *.py *.md *.txt *.json *.ipynb *.npz
 prune .github

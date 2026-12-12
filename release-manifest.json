@@ -1,6 +1,6 @@
 {
   "project": "QueryTessera",
-  "scope": "Generic reference code, fictional example and aggregate-only research results",
+  "scope": "Generic code, fictional examples, aggregate historical results and a public TechQA case study with numeric embeddings",
   "manifest_excludes_itself": true,
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/tests.yml",
-      "bytes": 911,
-      "sha256": "6a9c4a45a1193e552e45a5132967927175ccf3ed99db82c1cee32282ccccc0d3"
+      "bytes": 1641,
+      "sha256": "41b76b864f03843d3bc7e2a3c4d4e7164a8c72d333139a243ad79495772b008a"
     },
     {
       "path": ".gitignore",
@@ -30,8 +30,8 @@
     },
     {
       "path": "MANIFEST.in",
-      "bytes": 128,
-      "sha256": "4e4d07be440620d492804db86bcefd906fd9360dfa148d6a2470fc6a7a7b7b0e"
+      "bytes": 160,
+      "sha256": "e3c7c71269003c1377a3133a44ca41648aa18099a6bf211729a28183dd0963eb"
     },
     {
       "path": "README.md",
@@ -94,6 +94,101 @@
       "sha256": "460be48fee5fb679381278405bc677544eb875fdb22f33b74dc5c160410cf733"
     },
     {
+      "path": "examples/techqa/APACHE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "examples/techqa/ATTRIBUTION.txt",
+      "bytes": 908,
+      "sha256": "644da364c9c299f98591af98e8f7d88ee2f7f0f381764e5fc6ab770b2c7b32f6"
+    },
+    {
+      "path": "examples/techqa/PROTOCOL.md",
+      "bytes": 5955,
+      "sha256": "d7cf7101d665165720c03c0539de2b8f5b7a21b19b2928b9a64dade2b434133c"
+    },
+    {
+      "path": "examples/techqa/dev_results.json",
+      "bytes": 61164,
+      "sha256": "4bf196237acd2105d2107fdb4e5ddc2242735bcad5c90d828da3c771c2f328f9"
+    },
+    {
+      "path": "examples/techqa/embed.py",
+      "bytes": 5250,
+      "sha256": "ebbf9ad84a8c35b5393a8bfb86a52caead9264d01954248968eda04a4e549389"
+    },
+    {
+      "path": "examples/techqa/embedding-provenance.json",
+      "bytes": 2526,
+      "sha256": "93c22245f1330d0be0e4e866c258bd6c47a3052e01275598cc423a8a7eec9685"
+    },
+    {
+      "path": "examples/techqa/embeddings.npz",
+      "bytes": 4595561,
+      "sha256": "93d6a45859210285e2148743ffbe05d04596ec564becffedd614cdb7887e35a7"
+    },
+    {
+      "path": "examples/techqa/evaluate.py",
+      "bytes": 19333,
+      "sha256": "598b877bb3bad0a15128352448593a6b280bc3d036e650c125ba0faae75f2d8a"
+    },
+    {
+      "path": "examples/techqa/freeze.json",
+      "bytes": 2504,
+      "sha256": "4d30c60abaeba054f3ecee949a7913a8f522926a3d28856df52a31ccb0cf43d2"
+    },
+    {
+      "path": "examples/techqa/generation-provenance.json",
+      "bytes": 18293,
+      "sha256": "11aa671d0761b02b277332221083b7b1407674b0aa5a3ff09d137c900e75a2e6"
+    },
+    {
+      "path": "examples/techqa/plot.py",
+      "bytes": 4143,
+      "sha256": "5f7503a15188500013389ca382da240ab78109e8558b6a2a8c821902d81d6f4f"
+    },
+    {
+      "path": "examples/techqa/prepare.py",
+      "bytes": 5214,
+      "sha256": "ac335df2058eb2c4aee00a7c8fc92e1569c38f8abb9ae7ae50fd70dc2f249e3f"
+    },
+    {
+      "path": "examples/techqa/prepare_sources.py",
+      "bytes": 11730,
+      "sha256": "1399df243cb0abf71bc5498b5bd922d3ce4e5cfa8a836cb0bae64e3ad191535f"
+    },
+    {
+      "path": "examples/techqa/replay.py",
+      "bytes": 3115,
+      "sha256": "71781b9d37a962149b9ff91e98338e85861bc7c8332ff318a7581d781b576bb8"
+    },
+    {
+      "path": "examples/techqa/requirements-regenerate.txt",
+      "bytes": 103,
+      "sha256": "787913d90beeb4955e73e573574590200d0f3f771b713231d87af61cf259f54a"
+    },
+    {
+      "path": "examples/techqa/requirements.txt",
+      "bytes": 69,
+      "sha256": "95ed2b53fb138d014f2cfac0795991c5eb5e9a251e8cfafc794dcc7576299330"
+    },
+    {
+      "path": "examples/techqa/results.json",
+      "bytes": 298349,
+      "sha256": "c5780882435a3241b8267fe643c8e60d8370edbf06a632866922c9787ed99479"
+    },
+    {
+      "path": "examples/techqa/snapshot.json",
+      "bytes": 858261,
+      "sha256": "52b3b0fafa5c8fa5a2b92d84be92221a7d2e08cb70085e9fe8a74e6652c8956f"
+    },
+    {
+      "path": "examples/techqa/test_evaluator.py",
+      "bytes": 7412,
+      "sha256": "76e66b0a47641f09aac09805463614ce2d1ae42d4146c26e2dc7f1ca8d5715f6"
+    },
+    {
       "path": "prompts/generate-query-views.md",
       "bytes": 2505,
       "sha256": "fbbc65082323fb48090a6d8e70028118686c0ba2475aab9a291dcc5d7e89edae"
@@ -120,8 +215,8 @@
     },
     {
       "path": "scripts/package_release.py",
-      "bytes": 6183,
-      "sha256": "ffb216dddbd58ea597dbe3612dccce24c724f0d1fc9cfa3dcaa7ae63935a322d"
+      "bytes": 8588,
+      "sha256": "b98169291e71305fa55aeb6158be173109330b08cdfb215ede1aa14203540b24"
     },
     {
       "path": "scripts/plot_results.py",

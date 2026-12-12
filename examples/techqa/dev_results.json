@@ -1,0 +1,1992 @@
+{
+  "phase": "dev",
+  "selected_alpha": 0.25,
+  "development_grid": {
+    "0.25": {
+      "support_hit1": 0.5,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6481481481481481,
+      "document_hit_at_chunk5": 1.0
+    },
+    "0.5": {
+      "support_hit1": 0.5833333333333334,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6759259259259259,
+      "document_hit_at_chunk5": 1.0
+    },
+    "0.75": {
+      "support_hit1": 0.5833333333333334,
+      "support_hit5": 0.75,
+      "support_mrr10": 0.6805555555555555,
+      "document_hit_at_chunk5": 1.0
+    }
+  },
+  "dev": {
+    "split": "dev",
+    "query_count": 12,
+    "document_clusters": 12,
+    "coverage": {
+      "queries_with_support_labels": 11,
+      "queries_without_support_labels": 1,
+      "support_hit_ceiling": 0.9166666666666666,
+      "empty_support_query_ids": [
+        "TRAIN_Q321"
+      ]
+    },
+    "arms": {
+      "dense": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.75,
+          "support_mrr10": 0.6263888888888889,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 9,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.1,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.16666666666666666,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.25,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21675858.txt:0001",
+            "swg21675858.txt:0000",
+            "swg21610844.txt:0000",
+            "swg21610844.txt:0004",
+            "swg24039742.txt:0050",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0057",
+            "swg21598417.txt:0000"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21902438.txt:0000",
+            "swg21967756.txt:0000",
+            "swg21961542.txt:0004",
+            "swg21959444.txt:0002",
+            "swg21961542.txt:0002",
+            "swg21961542.txt:0001",
+            "swg24041563.txt:0001",
+            "swg24041563.txt:0012"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg22001630.txt:0002",
+            "swg21959745.txt:0001",
+            "swg22001630.txt:0000",
+            "swg22014367.txt:0001",
+            "swg21976896.txt:0005",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0004"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0002",
+            "swg21985017.txt:0001",
+            "swg21697458.txt:0005",
+            "swg22008470.txt:0000",
+            "swg21993043.txt:0000",
+            "swg21697458.txt:0000",
+            "swg21993043.txt:0003",
+            "swg22005345.txt:0000",
+            "swg22010090.txt:0007"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0000",
+            "swg24041994.txt:0013",
+            "swg24044840.txt:0019",
+            "swg24044840.txt:0017",
+            "swg21685441.txt:0001",
+            "swg24041994.txt:0003",
+            "swg21700308.txt:0001",
+            "swg21685441.txt:0002"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0003",
+            "swg1PM66670.txt:0002",
+            "swg27023600.txt:0028",
+            "swg21569953.txt:0003",
+            "swg21991690.txt:0000",
+            "swg21632223.txt:0004"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21501900.txt:0002",
+            "swg21598974.txt:0000",
+            "swg21663373.txt:0000",
+            "swg21648986.txt:0000",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0001",
+            "swg21979016.txt:0001",
+            "swg22002443.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0012",
+            "swg27040251.txt:0015",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0009",
+            "swg27040251.txt:0010",
+            "swg27040251.txt:0016",
+            "swg27040251.txt:0011"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0005",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0010",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0011",
+            "swg24043574.txt:0009",
+            "swg24043574.txt:0002"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21976589.txt:0000",
+            "swg21580830.txt:0000",
+            "swg27023600.txt:0027",
+            "swg27049061.txt:0002",
+            "swg21675858.txt:0001"
+          ],
+          "TRAIN_Q321": [
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22006126.txt:0004",
+            "swg22006126.txt:0006",
+            "swg22008382.txt:0003",
+            "swg22008382.txt:0002",
+            "swg22005345.txt:0000",
+            "swg22010090.txt:0000",
+            "swg22006126.txt:0005"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg21577379.txt:0003",
+            "swg22001607.txt:0000",
+            "swg21660890.txt:0007",
+            "swg21651225.txt:0003",
+            "swg21660890.txt:0003",
+            "swg21974106.txt:0002",
+            "swg21660890.txt:0010",
+            "swg27048240.txt:0124",
+            "swg21660890.txt:0008"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "bm25": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.8333333333333334,
+          "support_mrr10": 0.662037037037037,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 10,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.1111111111111111,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.3333333333333333,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21610844.txt:0000",
+            "swg21978641.txt:0000",
+            "swg24039742.txt:0054",
+            "swg24039742.txt:0079",
+            "swg24039742.txt:0058",
+            "swg21978428.txt:0001",
+            "swg22005197.txt:0000",
+            "swg24039742.txt:0073"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21961542.txt:0003",
+            "swg21967756.txt:0000",
+            "swg21961542.txt:0001",
+            "swg21961542.txt:0004",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0002",
+            "swg21700308.txt:0000",
+            "swg21961542.txt:0005",
+            "swg24041994.txt:0021"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg21972012.txt:0000",
+            "swg21972012.txt:0001",
+            "swg21959745.txt:0000",
+            "swg21974599.txt:0000",
+            "swg21976896.txt:0000",
+            "swg21636093.txt:0002",
+            "swg21965955.txt:0000"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0004",
+            "swg21985017.txt:0001",
+            "swg21985013.txt:0000",
+            "swg21985017.txt:0002",
+            "swg21985017.txt:0003",
+            "swg21993043.txt:0000",
+            "swg21975233.txt:0000",
+            "swg21967265.txt:0000",
+            "swg22005345.txt:0000"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21653905.txt:0000",
+            "swg24043263.txt:0027",
+            "swg24043263.txt:0031",
+            "swg21961542.txt:0000",
+            "swg21983739.txt:0000",
+            "swg24043263.txt:0062",
+            "swg24043263.txt:0059",
+            "swg24035571.txt:0018"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0003",
+            "swg21282614.txt:0002",
+            "swg21632223.txt:0005",
+            "swg21365841.txt:0001",
+            "swg21365841.txt:0002",
+            "swg21632223.txt:0004",
+            "swg22002443.txt:0000"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21495799.txt:0000",
+            "swg21495799.txt:0001",
+            "swg22002443.txt:0000",
+            "swg22002443.txt:0001",
+            "swg21598974.txt:0000",
+            "swg21663373.txt:0000",
+            "swg21968549.txt:0000",
+            "swg21501900.txt:0002"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0001",
+            "swg24035571.txt:0030",
+            "swg24041563.txt:0009",
+            "swg24044440.txt:0008",
+            "swg21994175.txt:0000",
+            "swg27048240.txt:0034"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg21507587.txt:0001",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0002",
+            "swg24043574.txt:0007",
+            "swg24041224.txt:0000",
+            "swg24043574.txt:0008",
+            "swg21507587.txt:0002",
+            "swg24043574.txt:0009",
+            "swg24041224.txt:0004"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21981880.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21580830.txt:0000",
+            "swg27046675.txt:0000",
+            "swg21696267.txt:0000",
+            "swg21976589.txt:0000",
+            "swg21982354.txt:0000"
+          ],
+          "TRAIN_Q321": [
+            "swg22008382.txt:0000",
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22009964.txt:0000",
+            "swg22010090.txt:0000",
+            "swg22006126.txt:0004",
+            "swg22005345.txt:0000",
+            "swg22009964.txt:0001",
+            "swg22008382.txt:0003",
+            "swg22006126.txt:0003"
+          ],
+          "TRAIN_Q301": [
+            "swg21675742.txt:0018",
+            "swg21692240.txt:0000",
+            "swg21675742.txt:0019",
+            "swg21675742.txt:0016",
+            "swg22001558.txt:0000",
+            "swg21675742.txt:0012",
+            "swg24034421.txt:0000",
+            "swg21675742.txt:0017",
+            "swg22001607.txt:0000",
+            "swg21675742.txt:0015"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 1,
+            "losses": 1,
+            "ties": 10,
+            "cluster_bootstrap_95_percentile": [
+              -0.25,
+              0.25
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.08333333333333333,
+            "wins": 1,
+            "losses": 0,
+            "ties": 11,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.25
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.03564814814814815,
+            "wins": 3,
+            "losses": 1,
+            "ties": 8,
+            "cluster_bootstrap_95_percentile": [
+              -0.11712962962962964,
+              0.20925925925925926
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "support_linked": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.75,
+          "support_mrr10": 0.6481481481481481,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 9,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.16666666666666666,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.1111111111111111,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21675858.txt:0001",
+            "swg21675858.txt:0000",
+            "swg21610844.txt:0000",
+            "swg21610844.txt:0004",
+            "swg24039742.txt:0050",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0057",
+            "swg21598417.txt:0000"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21967756.txt:0000",
+            "swg21961542.txt:0004",
+            "swg21902438.txt:0000",
+            "swg21961542.txt:0001",
+            "swg21961542.txt:0003",
+            "swg21959444.txt:0002",
+            "swg21961542.txt:0002",
+            "swg24041563.txt:0001"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg22001630.txt:0002",
+            "swg21959745.txt:0001",
+            "swg22001630.txt:0000",
+            "swg22014367.txt:0001",
+            "swg21976896.txt:0005",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0004"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0002",
+            "swg21985017.txt:0001",
+            "swg21697458.txt:0005",
+            "swg22008470.txt:0000",
+            "swg22010090.txt:0000",
+            "swg21993043.txt:0000",
+            "swg21697458.txt:0000",
+            "swg21993043.txt:0003",
+            "swg22005345.txt:0000"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0000",
+            "swg24041994.txt:0013",
+            "swg24044840.txt:0019",
+            "swg24044840.txt:0017",
+            "swg21685441.txt:0001",
+            "swg21961542.txt:0004",
+            "swg24041994.txt:0003",
+            "swg21700308.txt:0001"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0003",
+            "swg21632223.txt:0004",
+            "swg1PM66670.txt:0002",
+            "swg27023600.txt:0028",
+            "swg21569953.txt:0003",
+            "swg21991690.txt:0000"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21501900.txt:0002",
+            "swg21598974.txt:0000",
+            "swg21663373.txt:0000",
+            "swg21648986.txt:0000",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0001",
+            "swg21979016.txt:0001",
+            "swg22002443.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0012",
+            "swg27040251.txt:0015",
+            "swg27040251.txt:0009",
+            "swg27040251.txt:0013",
+            "swg27040251.txt:0011",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0010"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0005",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0010",
+            "swg24043574.txt:0002",
+            "swg24043574.txt:0003",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0011"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21580830.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21976589.txt:0000",
+            "swg21580830.txt:0001",
+            "swg27023600.txt:0027",
+            "swg27049061.txt:0002"
+          ],
+          "TRAIN_Q321": [
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22006126.txt:0004",
+            "swg22006126.txt:0006",
+            "swg22008382.txt:0003",
+            "swg22008382.txt:0002",
+            "swg22010090.txt:0000",
+            "swg22005345.txt:0000",
+            "swg22006126.txt:0005"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg21577379.txt:0003",
+            "swg22001607.txt:0000",
+            "swg21660890.txt:0007",
+            "swg21651225.txt:0003",
+            "swg21660890.txt:0003",
+            "swg21974106.txt:0002",
+            "swg21660890.txt:0010",
+            "swg27048240.txt:0124",
+            "swg21660890.txt:0008"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.021759259259259256,
+            "wins": 2,
+            "losses": 1,
+            "ties": 9,
+            "cluster_bootstrap_95_percentile": [
+              -0.009259259259259259,
+              0.06898148148148148
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "document_wide": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.8333333333333334,
+          "support_mrr10": 0.6555555555555556,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 10,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.16666666666666666,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.2,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21675858.txt:0001",
+            "swg21675858.txt:0000",
+            "swg21610844.txt:0000",
+            "swg21610844.txt:0004",
+            "swg24039742.txt:0050",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0057",
+            "swg21598417.txt:0000"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21967756.txt:0000",
+            "swg21961542.txt:0004",
+            "swg21961542.txt:0002",
+            "swg21961542.txt:0001",
+            "swg21902438.txt:0000",
+            "swg21961542.txt:0003",
+            "swg21959444.txt:0002",
+            "swg21961542.txt:0005"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg22001630.txt:0002",
+            "swg21959745.txt:0001",
+            "swg22001630.txt:0000",
+            "swg22014367.txt:0001",
+            "swg21976896.txt:0005",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0004"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0002",
+            "swg21985017.txt:0001",
+            "swg21985017.txt:0004",
+            "swg21985017.txt:0003",
+            "swg21697458.txt:0005",
+            "swg22008470.txt:0000",
+            "swg22010090.txt:0000",
+            "swg22010090.txt:0007",
+            "swg21993043.txt:0000"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0000",
+            "swg24041994.txt:0013",
+            "swg24044840.txt:0019",
+            "swg24044840.txt:0017",
+            "swg21685441.txt:0001",
+            "swg21961542.txt:0004",
+            "swg24041994.txt:0003",
+            "swg21700308.txt:0001"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0003",
+            "swg21632223.txt:0004",
+            "swg1PM66670.txt:0002",
+            "swg27023600.txt:0028",
+            "swg21569953.txt:0003",
+            "swg21991690.txt:0000"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21501900.txt:0002",
+            "swg21598974.txt:0000",
+            "swg21663373.txt:0000",
+            "swg21648986.txt:0000",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0001",
+            "swg21979016.txt:0001",
+            "swg22002443.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0009",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0012",
+            "swg27040251.txt:0015",
+            "swg27040251.txt:0010",
+            "swg27040251.txt:0016",
+            "swg27040251.txt:0001"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0010",
+            "swg24043574.txt:0005",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0009",
+            "swg24043574.txt:0011",
+            "swg24043574.txt:0002"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21580830.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21580830.txt:0001",
+            "swg21981881.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21976589.txt:0000",
+            "swg27023600.txt:0027",
+            "swg27049061.txt:0002"
+          ],
+          "TRAIN_Q321": [
+            "swg22008382.txt:0000",
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22008382.txt:0003",
+            "swg22008382.txt:0002",
+            "swg22006126.txt:0004",
+            "swg22006126.txt:0006",
+            "swg22005345.txt:0000",
+            "swg22010090.txt:0000",
+            "swg22006126.txt:0005"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg21577379.txt:0003",
+            "swg22001607.txt:0000",
+            "swg21660890.txt:0007",
+            "swg21651225.txt:0003",
+            "swg21660890.txt:0003",
+            "swg21974106.txt:0002",
+            "swg21660890.txt:0010",
+            "swg27048240.txt:0124",
+            "swg21660890.txt:0008"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.08333333333333333,
+            "wins": 1,
+            "losses": 0,
+            "ties": 11,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.25
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.029166666666666664,
+            "wins": 3,
+            "losses": 0,
+            "ties": 9,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.07361111111111111
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "question_channel": {
+        "mean": {
+          "support_hit1": 0.5833333333333334,
+          "support_hit5": 0.75,
+          "support_mrr10": 0.6620370370370371,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 7,
+          "support_hit5": 9,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.3333333333333333,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.1111111111111111,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0001",
+            "swg21579319.txt:0000",
+            "swg21675858.txt:0001",
+            "swg21675858.txt:0000",
+            "swg21610844.txt:0000",
+            "swg21610844.txt:0004",
+            "swg24039742.txt:0050",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0057",
+            "swg21598417.txt:0000"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21902438.txt:0000",
+            "swg21967756.txt:0000",
+            "swg21959444.txt:0002",
+            "swg21961542.txt:0002",
+            "swg24041563.txt:0001",
+            "swg24041563.txt:0012",
+            "swg24041563.txt:0018",
+            "swg24035571.txt:0039",
+            "swg21652265.txt:0004"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg22001630.txt:0002",
+            "swg21959745.txt:0001",
+            "swg22001630.txt:0000",
+            "swg22014367.txt:0001",
+            "swg21976896.txt:0005",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0004"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0001",
+            "swg21985017.txt:0002",
+            "swg21697458.txt:0005",
+            "swg22008470.txt:0000",
+            "swg21993043.txt:0000",
+            "swg21697458.txt:0000",
+            "swg21993043.txt:0003",
+            "swg22005345.txt:0000",
+            "swg22010090.txt:0007"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg24041994.txt:0013",
+            "swg24044840.txt:0019",
+            "swg24044840.txt:0017",
+            "swg21685441.txt:0001",
+            "swg24041994.txt:0003",
+            "swg21700308.txt:0001",
+            "swg21685441.txt:0002",
+            "swg21685441.txt:0000"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg1PM66670.txt:0002",
+            "swg27023600.txt:0028",
+            "swg21569953.txt:0003",
+            "swg21991690.txt:0000",
+            "swg21691034.txt:0005",
+            "swg21665086.txt:0001"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0002",
+            "swg21501900.txt:0001",
+            "swg21598974.txt:0000",
+            "swg21663373.txt:0000",
+            "swg21648986.txt:0000",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0001",
+            "swg21979016.txt:0001",
+            "swg22002443.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0012",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0009",
+            "swg27040251.txt:0015",
+            "swg27040251.txt:0013",
+            "swg27040251.txt:0011",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0010"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0005",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0002",
+            "swg24043574.txt:0003",
+            "swg24043574.txt:0010",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0011"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21976589.txt:0000",
+            "swg27023600.txt:0027",
+            "swg27049061.txt:0002",
+            "swg21675858.txt:0001",
+            "swg21664126.txt:0000"
+          ],
+          "TRAIN_Q321": [
+            "swg22008382.txt:0001",
+            "swg22008382.txt:0000",
+            "swg22006126.txt:0000",
+            "swg22006126.txt:0004",
+            "swg22006126.txt:0006",
+            "swg22008382.txt:0003",
+            "swg22005345.txt:0000",
+            "swg22006126.txt:0005",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0000"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg21577379.txt:0003",
+            "swg22001607.txt:0000",
+            "swg21660890.txt:0007",
+            "swg21651225.txt:0003",
+            "swg21660890.txt:0003",
+            "swg21974106.txt:0002",
+            "swg21660890.txt:0010",
+            "swg27048240.txt:0124",
+            "swg21660890.txt:0008"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.08333333333333333,
+            "wins": 1,
+            "losses": 0,
+            "ties": 11,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.25
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.035648148148148144,
+            "wins": 2,
+            "losses": 3,
+            "ties": 7,
+            "cluster_bootstrap_95_percentile": [
+              -0.04537037037037037,
+              0.14583333333333334
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rrf": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.8333333333333334,
+          "support_mrr10": 0.6666666666666666,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 10,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.16666666666666666,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.3333333333333333,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21610844.txt:0000",
+            "swg21675858.txt:0000",
+            "swg24039742.txt:0057",
+            "swg24039742.txt:0058",
+            "swg24043263.txt:0061",
+            "swg21978428.txt:0001",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0063"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0004",
+            "swg21961542.txt:0001",
+            "swg21961542.txt:0003",
+            "swg21902438.txt:0000",
+            "swg21961542.txt:0002",
+            "swg24041563.txt:0018",
+            "swg24035571.txt:0039"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg21959745.txt:0000",
+            "swg21976896.txt:0000",
+            "swg21971058.txt:0003",
+            "swg21972146.txt:0000",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0007",
+            "swg21700865.txt:0000"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0001",
+            "swg21985017.txt:0002",
+            "swg21993043.txt:0000",
+            "swg21985017.txt:0004",
+            "swg22008470.txt:0000",
+            "swg22005345.txt:0000",
+            "swg21985017.txt:0003",
+            "swg21985013.txt:0000",
+            "swg21697458.txt:0000"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0000",
+            "swg21700308.txt:0001",
+            "swg24041994.txt:0026",
+            "swg24035571.txt:0018",
+            "swg21685441.txt:0001",
+            "swg21397335.txt:0000",
+            "swg24041563.txt:0022",
+            "swg24044840.txt:0029"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0003",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0004",
+            "swg21569953.txt:0003",
+            "swg21691034.txt:0005",
+            "swg21426787.txt:0000",
+            "swg21569953.txt:0002"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0000",
+            "swg21501900.txt:0002",
+            "swg21663373.txt:0000",
+            "swg22002443.txt:0000",
+            "swg21968549.txt:0000",
+            "swg21495799.txt:0000",
+            "swg21648986.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0001",
+            "swg27040251.txt:0009",
+            "swg21675316.txt:0000",
+            "swg27040251.txt:0006",
+            "swg21994175.txt:0000",
+            "swg27040251.txt:0011"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0002",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0010",
+            "swg24043574.txt:0008",
+            "swg24043574.txt:0009",
+            "swg24043574.txt:0005"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21580830.txt:0000",
+            "swg21976589.txt:0000",
+            "swg21981880.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21664126.txt:0000",
+            "swg21580830.txt:0001"
+          ],
+          "TRAIN_Q321": [
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22006126.txt:0004",
+            "swg22010090.txt:0000",
+            "swg22008382.txt:0003",
+            "swg22005345.txt:0000",
+            "swg22006126.txt:0006",
+            "swg22008382.txt:0002",
+            "swg21976896.txt:0000"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg22001607.txt:0000",
+            "swg21651225.txt:0003",
+            "swg21998312.txt:0000",
+            "swg22001558.txt:0000",
+            "swg27048240.txt:0124",
+            "swg21577379.txt:0001",
+            "swg21469413.txt:0008",
+            "swg21997033.txt:0000",
+            "swg21660890.txt:0001"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.08333333333333333,
+            "wins": 1,
+            "losses": 0,
+            "ties": 11,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.25
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.04027777777777777,
+            "wins": 3,
+            "losses": 0,
+            "ties": 9,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.08888888888888886
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rrf_support_linked": {
+        "mean": {
+          "support_hit1": 0.5,
+          "support_hit5": 0.8333333333333334,
+          "support_mrr10": 0.6597222222222222,
+          "document_hit_at_chunk5": 1.0
+        },
+        "counts": {
+          "support_hit1": 6,
+          "support_hit5": 10,
+          "document_hit_at_chunk5": 12
+        },
+        "per_query": {
+          "TRAIN_Q545": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q182": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q106": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q168": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q189": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q561": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.16666666666666666,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q415": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q438": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.25,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q382": {
+            "support_hit1": 0.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 0.5,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q449": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q321": {
+            "support_hit1": 0.0,
+            "support_hit5": 0.0,
+            "support_mrr10": 0.0,
+            "document_hit_at_chunk5": 1.0
+          },
+          "TRAIN_Q301": {
+            "support_hit1": 1.0,
+            "support_hit5": 1.0,
+            "support_mrr10": 1.0,
+            "document_hit_at_chunk5": 1.0
+          }
+        },
+        "top10_chunk_ids": {
+          "TRAIN_Q545": [
+            "swg21579319.txt:0000",
+            "swg21579319.txt:0001",
+            "swg21610844.txt:0000",
+            "swg21675858.txt:0000",
+            "swg24039742.txt:0057",
+            "swg24039742.txt:0058",
+            "swg24043263.txt:0061",
+            "swg21610844.txt:0001",
+            "swg24039742.txt:0063",
+            "swg21978428.txt:0001"
+          ],
+          "TRAIN_Q182": [
+            "swg21961542.txt:0000",
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0003",
+            "swg21961542.txt:0004",
+            "swg21961542.txt:0001",
+            "swg21902438.txt:0000",
+            "swg21961542.txt:0002",
+            "swg21961542.txt:0005",
+            "swg24041563.txt:0018"
+          ],
+          "TRAIN_Q106": [
+            "swg21968399.txt:0000",
+            "swg21968399.txt:0001",
+            "swg21968399.txt:0002",
+            "swg21959745.txt:0000",
+            "swg21976896.txt:0000",
+            "swg21971058.txt:0003",
+            "swg21976896.txt:0006",
+            "swg21976896.txt:0007",
+            "swg21972146.txt:0000",
+            "swg21700865.txt:0000"
+          ],
+          "TRAIN_Q168": [
+            "swg21985017.txt:0000",
+            "swg21985017.txt:0001",
+            "swg21985017.txt:0002",
+            "swg21993043.txt:0000",
+            "swg21985017.txt:0004",
+            "swg22008470.txt:0000",
+            "swg22010090.txt:0000",
+            "swg22005345.txt:0000",
+            "swg21985017.txt:0003",
+            "swg21985013.txt:0000"
+          ],
+          "TRAIN_Q189": [
+            "swg21967756.txt:0000",
+            "swg21967756.txt:0001",
+            "swg21961542.txt:0000",
+            "swg21700308.txt:0001",
+            "swg21653905.txt:0000",
+            "swg24041994.txt:0026",
+            "swg24035571.txt:0018",
+            "swg21685441.txt:0001",
+            "swg21397335.txt:0000",
+            "swg24041563.txt:0022"
+          ],
+          "TRAIN_Q561": [
+            "swg21632223.txt:0002",
+            "swg21632223.txt:0001",
+            "swg21632223.txt:0000",
+            "swg21632223.txt:0003",
+            "swg21632223.txt:0005",
+            "swg21632223.txt:0004",
+            "swg21691034.txt:0005",
+            "swg21569953.txt:0003",
+            "swg21426787.txt:0000",
+            "swg21569953.txt:0002"
+          ],
+          "TRAIN_Q415": [
+            "swg21501900.txt:0000",
+            "swg21501900.txt:0001",
+            "swg21495799.txt:0001",
+            "swg21598974.txt:0000",
+            "swg21501900.txt:0002",
+            "swg21663373.txt:0000",
+            "swg22002443.txt:0000",
+            "swg21968549.txt:0000",
+            "swg21495799.txt:0000",
+            "swg21648986.txt:0000"
+          ],
+          "TRAIN_Q438": [
+            "swg27040251.txt:0014",
+            "swg27040251.txt:0007",
+            "swg27040251.txt:0008",
+            "swg27040251.txt:0000",
+            "swg27040251.txt:0001",
+            "swg27040251.txt:0009",
+            "swg21675316.txt:0000",
+            "swg27040251.txt:0006",
+            "swg21653905.txt:0000",
+            "swg27040251.txt:0011"
+          ],
+          "TRAIN_Q382": [
+            "swg24043574.txt:0006",
+            "swg24043574.txt:0000",
+            "swg24043574.txt:0002",
+            "swg24043574.txt:0007",
+            "swg24043574.txt:0001",
+            "swg24043574.txt:0004",
+            "swg24043574.txt:0010",
+            "swg24041224.txt:0000",
+            "swg24043574.txt:0008",
+            "swg24043574.txt:0005"
+          ],
+          "TRAIN_Q449": [
+            "swg21983912.txt:0000",
+            "swg21982458.txt:0000",
+            "swg21981881.txt:0000",
+            "swg21580830.txt:0000",
+            "swg21982451.txt:0000",
+            "swg21976589.txt:0000",
+            "swg21981880.txt:0000",
+            "swg21982857.txt:0000",
+            "swg21664126.txt:0000",
+            "swg21580830.txt:0001"
+          ],
+          "TRAIN_Q321": [
+            "swg22006126.txt:0000",
+            "swg22008382.txt:0000",
+            "swg22008382.txt:0001",
+            "swg22006126.txt:0004",
+            "swg22010090.txt:0000",
+            "swg22008382.txt:0003",
+            "swg22005345.txt:0000",
+            "swg22006126.txt:0006",
+            "swg22008382.txt:0002",
+            "swg21976896.txt:0000"
+          ],
+          "TRAIN_Q301": [
+            "swg21692240.txt:0000",
+            "swg22001607.txt:0000",
+            "swg21651225.txt:0003",
+            "swg21998312.txt:0000",
+            "swg22001558.txt:0000",
+            "swg27048240.txt:0124",
+            "swg21577379.txt:0001",
+            "swg21469413.txt:0008",
+            "swg21997033.txt:0000",
+            "swg21660890.txt:0001"
+          ]
+        },
+        "paired_vs_dense": {
+          "cluster_count": 12,
+          "bootstrap_draws": 2000,
+          "seed": 20261213,
+          "units": "fraction; multiply by 100 for percentage points",
+          "support_hit1": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          },
+          "support_hit5": {
+            "delta": 0.08333333333333333,
+            "wins": 1,
+            "losses": 0,
+            "ties": 11,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.25
+            ]
+          },
+          "support_mrr10": {
+            "delta": 0.03333333333333333,
+            "wins": 3,
+            "losses": 0,
+            "ties": 9,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0763888888888889
+            ]
+          },
+          "document_hit_at_chunk5": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 12,
+            "cluster_bootstrap_95_percentile": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

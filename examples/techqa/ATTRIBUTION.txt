@@ -1,0 +1,13 @@
+Public dataset: NVIDIA TechQA-RAG-Eval, published by NVIDIA Corporation.
+Source: https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval
+Pinned revision: 0b5bbc84b7f07d6d09d063130e90b716d8d4a32a
+Publisher-declared dataset license: Apache License 2.0 (APACHE-2.0.txt).
+Original TechQA dataset: IBM; https://github.com/IBM/techqa
+This example does not change the dataset license to MIT. QueryTessera code is MIT.
+Changes: selected document/query IDs; whitespace-normalized source coordinates;
+source excerpts as support quotes; AI-authored question views; local real embeddings.
+Original question/source texts are fetched from the pinned publisher at replay time.
+Embedding model: BAAI/bge-small-en-v1.5, MIT, revision
+5c38ec7c405ec4b44b94cc5a9bb96e735b38267a.
+Model source: https://huggingface.co/BAAI/bge-small-en-v1.5
+Historical product/version information is benchmark evidence, not current support advice.

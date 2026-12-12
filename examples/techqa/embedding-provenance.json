@@ -1,0 +1,71 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "device": "cpu",
+  "dimensions": 384,
+  "source_instruction": "none",
+  "question_instruction": "Represent this sentence for searching relevant passages: ",
+  "long_text_policy": "No silent truncation: nonoverlapping <=440 token pieces; normalized piece embeddings, token-weighted mean, unit normalization.",
+  "source_chunking": "340 tokens with 60 overlap and <=80-token title; under 440 tokens before encoding",
+  "model_load_seconds_this_invocation": 1.0301577500067651,
+  "paid_external_api_usd": 0.0,
+  "cost_exclusions": [
+    "Codex subscription or agent usage",
+    "local electricity",
+    "engineering time"
+  ],
+  "versions": {
+    "querytessera": "0.2.0",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.27.1"
+  },
+  "arrays": {
+    "chunks": {
+      "count": 2939,
+      "encoded_segments": 2939,
+      "generator_versions": {
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3"
+      },
+      "input_identity_sha256": "600ac8b5cd6d462f034306ebe255439becb8dc4943492e9d8e3403ee8ddcaebe",
+      "array_sha256": "efcac1eb590411b3854604cb38106fad0a25f166af368a9c59508229238b073a",
+      "encoding_seconds": 47.31068679195596,
+      "max_segments_per_text": 1
+    },
+    "views": {
+      "count": 221,
+      "encoded_segments": 221,
+      "generator_versions": {
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3"
+      },
+      "input_identity_sha256": "88bb3d0bff56512d13509ba852fcec5e35689d5cf2b0ec7b9467530cf944a298",
+      "array_sha256": "ad602fc8b3f3c1df7e76a4c1a6f0873ef6eb9e689c0e4c864873c694530a3da2",
+      "encoding_seconds": 0.3357136250124313,
+      "max_segments_per_text": 1
+    },
+    "queries": {
+      "count": 60,
+      "encoded_segments": 61,
+      "generator_versions": {
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3"
+      },
+      "input_identity_sha256": "0f67e9e0921541a207efc9982c6ff79f77a23d35bf5ac55594963e5a732956cf",
+      "array_sha256": "2d2253e776929d15918574f82782a48d24f77c0d94c769eb3708f488acdcc877",
+      "encoding_seconds": 0.8172389589599334,
+      "max_segments_per_text": 2
+    }
+  }
+}
