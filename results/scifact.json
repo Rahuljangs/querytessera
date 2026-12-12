@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "dataset": "BEIR SciFact",
+  "dataset_url": "https://huggingface.co/datasets/BeIR/scifact",
+  "corpus_documents": 5183,
+  "test_queries": 300,
+  "positive_judgments": 339,
+  "training_queries_analyzed": 809,
+  "source_chunks_per_document": 1,
+  "generated_views_per_document": 3,
+  "generated_views_per_bank": 15549,
+  "metrics": {
+    "bm25": {
+      "nDCG@10": 0.6857050960754916,
+      "MAP@10": 0.6388280423280424,
+      "Recall@6": 0.7610555555555556,
+      "Recall@100": 0.9208888888888889,
+      "MRR@10": 0.6508703703703704,
+      "Hit@6": 0.7833333333333333
+    },
+    "flat_cosine": {
+      "nDCG@10": 0.8973194783688954,
+      "MAP@10": 0.8718822751322752,
+      "Recall@6": 0.9527777777777777,
+      "Recall@100": 0.9933333333333333,
+      "MRR@10": 0.8741521164021164,
+      "Hit@6": 0.9566666666666667
+    },
+    "averaging": {
+      "nDCG@10": 0.8578347740383653,
+      "MAP@10": 0.8192412698412699,
+      "Recall@6": 0.9504444444444444,
+      "Recall@100": 0.99,
+      "MRR@10": 0.8264113756613757,
+      "Hit@6": 0.9566666666666667
+    },
+    "question_channel": {
+      "nDCG@10": 0.8279493750039383,
+      "MAP@10": 0.7805240740740741,
+      "Recall@6": 0.9306111111111112,
+      "Recall@100": 0.99,
+      "MRR@10": 0.7843029100529101,
+      "Hit@6": 0.9366666666666666
+    },
+    "method2": {
+      "nDCG@10": 0.8644258294070756,
+      "MAP@10": 0.8274255291005291,
+      "Recall@6": 0.9515555555555555,
+      "Recall@100": 0.9933333333333333,
+      "MRR@10": 0.8309298941798942,
+      "Hit@6": 0.9566666666666667
+    },
+    "document_style_averaging": {
+      "nDCG@10": 0.8776715789991641,
+      "Hit@1": 0.7866666666666666,
+      "Hit@6": 0.96,
+      "Recall@6": 0.9558888888888888,
+      "Recall@100": 0.99,
+      "MRR@10": 0.8492394179894179
+    }
+  },
+  "followup_counts": {
+    "flat_cosine": {
+      "Hit@1": 246,
+      "Hit@6": 287
+    },
+    "previous_averaging": {
+      "Hit@1": 223,
+      "Hit@6": 287
+    },
+    "document_query_averaging": {
+      "Hit@1": 236,
+      "Hit@6": 288
+    }
+  },
+  "followup_comparisons": {
+    "flat_cosine": {
+      "baseline": "flat_cosine",
+      "candidate": "document_query_averaging",
+      "metrics": {
+        "nDCG@10": {
+          "baseline": 0.8973194783688954,
+          "candidate": 0.8776715789991641,
+          "delta": -0.019647899369731287,
+          "delta_95pct_bootstrap_interval": [
+            -0.03535594873520324,
+            -0.0044602634765227855
+          ],
+          "wins": 17,
+          "losses": 38,
+          "ties": 245
+        },
+        "Hit@1": {
+          "baseline": 0.82,
+          "candidate": 0.7866666666666666,
+          "delta": -0.03333333333333333,
+          "delta_95pct_bootstrap_interval": [
+            -0.06333333333333334,
+            -0.006666666666666667
+          ],
+          "wins": 5,
+          "losses": 15,
+          "ties": 280
+        },
+        "Hit@6": {
+          "baseline": 0.9566666666666667,
+          "candidate": 0.96,
+          "delta": 0.0033333333333333335,
+          "delta_95pct_bootstrap_interval": [
+            -0.01,
+            0.016666666666666666
+          ],
+          "wins": 3,
+          "losses": 2,
+          "ties": 295
+        },
+        "Recall@6": {
+          "baseline": 0.9527777777777777,
+          "candidate": 0.9558888888888888,
+          "delta": 0.003111111111111112,
+          "delta_95pct_bootstrap_interval": [
+            -0.011333333333333334,
+            0.018444444444444447
+          ],
+          "wins": 4,
+          "losses": 4,
+          "ties": 292
+        },
+        "Recall@100": {
+          "baseline": 0.9933333333333333,
+          "candidate": 0.99,
+          "delta": -0.0033333333333333335,
+          "delta_95pct_bootstrap_interval": [
+            -0.01,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 299
+        },
+        "MRR@10": {
+          "baseline": 0.8741521164021164,
+          "candidate": 0.8492394179894179,
+          "delta": -0.024912698412698414,
+          "delta_95pct_bootstrap_interval": [
+            -0.04458478835978836,
+            -0.0060396164021164055
+          ],
+          "wins": 17,
+          "losses": 31,
+          "ties": 252
+        }
+      },
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 20261212,
+        "unit": "query",
+        "method": "paired percentile; exploratory, not multiplicity adjusted"
+      }
+    },
+    "previous_averaging": {
+      "baseline": "previous_averaging",
+      "candidate": "document_query_averaging",
+      "metrics": {
+        "nDCG@10": {
+          "baseline": 0.8578347740383653,
+          "candidate": 0.8776715789991641,
+          "delta": 0.01983680496079874,
+          "delta_95pct_bootstrap_interval": [
+            0.004293285609736115,
+            0.0358275304300925
+          ],
+          "wins": 37,
+          "losses": 28,
+          "ties": 235
+        },
+        "Hit@1": {
+          "baseline": 0.7433333333333333,
+          "candidate": 0.7866666666666666,
+          "delta": 0.043333333333333335,
+          "delta_95pct_bootstrap_interval": [
+            0.006666666666666667,
+            0.08
+          ],
+          "wins": 22,
+          "losses": 9,
+          "ties": 269
+        },
+        "Hit@6": {
+          "baseline": 0.9566666666666667,
+          "candidate": 0.96,
+          "delta": 0.0033333333333333335,
+          "delta_95pct_bootstrap_interval": [
+            -0.006666666666666667,
+            0.016666666666666666
+          ],
+          "wins": 2,
+          "losses": 1,
+          "ties": 297
+        },
+        "Recall@6": {
+          "baseline": 0.9504444444444444,
+          "candidate": 0.9558888888888888,
+          "delta": 0.005444444444444446,
+          "delta_95pct_bootstrap_interval": [
+            -0.006222222222222223,
+            0.018222222222222223
+          ],
+          "wins": 4,
+          "losses": 2,
+          "ties": 294
+        },
+        "Recall@100": {
+          "baseline": 0.99,
+          "candidate": 0.99,
+          "delta": 0.0,
+          "delta_95pct_bootstrap_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 300
+        },
+        "MRR@10": {
+          "baseline": 0.8264113756613757,
+          "candidate": 0.8492394179894179,
+          "delta": 0.02282804232804233,
+          "delta_95pct_bootstrap_interval": [
+            0.00272199074074074,
+            0.043597023809523815
+          ],
+          "wins": 34,
+          "losses": 22,
+          "ties": 244
+        }
+      },
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 20261212,
+        "unit": "query",
+        "method": "paired percentile; exploratory, not multiplicity adjusted"
+      }
+    }
+  },
+  "cost_usd": {
+    "usage_priced_usd": 35.9222811,
+    "estimated_embedding_usd": 2.6223201,
+    "usage_priced_plus_embedding_upper_usd": 38.5446012,
+    "ledger_committed_upper_usd": 38.54798415,
+    "pending_reservation_usd": 0.0,
+    "has_unsettled_cost": false
+  },
+  "budget_usd": 48,
+  "cost_invoice_exact": false,
+  "pricing_url": "https://aistudio.google.com/docs/pricing",
+  "pricing_date": "2026-12-12",
+  "official_metric_cells_checked": {
+    "original_five_arm_run": 24000,
+    "followup_three_arm_run": 14400
+  },
+  "limits": [
+    "One abstract is one chunk; this does not establish multi-chunk document performance.",
+    "The followup was designed after the original test scores were seen and reused the same test set; it is exploratory.",
+    "The final followup used the as-generated bank without completing source-quality approval; no completed semantic-quality validation is claimed.",
+    "Train-only aggregate query style informed followup generation; test queries were excluded from its prompts.",
+    "No assistant answer-generation evaluation was performed on this benchmark.",
+    "No proposed arm beat flat cosine on nDCG@10.",
+    "Costs combine provider-reported token usage and a conservative embedding estimate; taxes, currency fees, local hardware and engineering time are excluded.",
+    "The original benchmark harness, question bank and per-case outputs are not distributed in this reference package."
+  ],
+  "recorded_run_configuration": {
+    "scope": "Historical public-benchmark settings read from retained protocols; not a runnable benchmark harness.",
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dimensions": 3072,
+    "source_embedding_task": "RETRIEVAL_DOCUMENT",
+    "query_view_embedding_task": "RETRIEVAL_QUERY",
+    "generation_model": "gemini-3.5-flash-lite",
+    "averaging_alpha": 0.5,
+    "question_channel_beta": 2.0,
+    "method2": {
+      "model": "gemini-4-neon",
+      "thinking": "LOW",
+      "candidates": 32,
+      "expansion": 0,
+      "candidate_scoring_batch_size": 12,
+      "rank_tail": "Original dense order after source-accepted greedy prefix"
+    },
+    "long_source_embedding_policy": {
+      "count_above_utf8_bytes": 2000,
+      "token_limit": 2048,
+      "split_if_over_token_limit": true,
+      "piece_max_utf8_bytes": 2000,
+      "split": "word boundaries; codepoint boundaries only for oversized individual tokens",
+      "aggregation": "unit(byte-weighted mean(unit(piece embeddings)))",
+      "preserve_exact_source_text": true,
+      "counting_unsupported": "stop; no silent truncation or fallback"
+    },
+    "followup": {
+      "generation_model": "gemini-3.5-flash-lite",
+      "generation_temperature": 0,
+      "generation_seed": 20261212,
+      "generation_max_output_tokens": 2048,
+      "generation_thinking": "MINIMAL",
+      "generation_input_boundary": "Training-derived aggregate style profile, complete source title/body, numbered original body sentences. No test queries, qrels or retrieval results enter generation.",
+      "support_policy": "Integer 1-based contiguous body sentence IDs resolve to an exact original source substring. Mechanical provenance is not independent semantic entailment proof.",
+      "averaging_alpha": 0.5,
+      "fresh_method2_calls": 0
+    }
+  }
+}

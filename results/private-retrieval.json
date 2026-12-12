@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "status": "verified_aggregate_release",
+  "dataset_label": "private sales presentation PDFs",
+  "release_scope": "Aggregate metrics and generic formulas only; underlying content, questions and embeddings are not included.",
+  "recommended_headline": "On 400 fresh synthetic questions from ten augmented documents, cited-support Hit@6 increased from 36.75% to 90.25%.",
+  "metric_definition": "Cited-support Hit@k means at least one source chunk cited by question generation appears in the top k. These labels are incomplete and do not measure answer correctness.",
+  "corpus": {
+    "candidate_chunks": 9599,
+    "augmented_documents": 10,
+    "selected_document_chunks": 66,
+    "chunks_with_linked_questions": 64,
+    "augmentation_questions": 400,
+    "questions_per_document": 40,
+    "sampling": "Ten documents were selected randomly from nineteen PDFs in an earlier twenty-document evaluation sample, not randomly from the complete corpus.",
+    "source_representation": "Saved extracted chunk bodies in document order; original PDF binaries were not required."
+  },
+  "methods": {
+    "support_linked_query_averaging": {
+      "alpha": 0.5,
+      "formula": "c_i = unit(mean(unit(z_j) for questions j that cite chunk i)); x_i_new = unit((1-alpha)*unit(x_i) + alpha*c_i).",
+      "uncovered_chunks": "Retain original unit vector.",
+      "selection": "Chosen using 300 augmented-source development passage probes before held-out scoring."
+    },
+    "document_query_averaging": {
+      "alpha": 0.5,
+      "formula": "c_d = unit(mean(unit(z_j) for questions from document d)); each child chunk becomes unit((1-alpha)*unit(x_i) + alpha*c_d).",
+      "selection": "Secondary frozen comparator; not selected using fresh-question scores."
+    },
+    "contrastive_question_channel": {
+      "alpha": 2.0,
+      "formula": "score(q,i) = cosine(q,x_i) + alpha*(max cosine(q,z_j) over questions citing i - max cosine(q,z_j) over questions from other documents).",
+      "uncovered_chunks": "Retain original cosine score.",
+      "original_vectors_modified": false,
+      "score_is_single_vector_cosine": false,
+      "selection": "Development-selected family winner. The separate conservative overall selection used alpha0.5; alpha2 was not the no-development-regression winner."
+    }
+  },
+  "fresh_questions": {
+    "queries": 400,
+    "source_documents": 10,
+    "metrics": {
+      "flat_cosine": {
+        "queries": 400,
+        "support_hit_at_1": 44,
+        "support_hit_at_6": 147,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0,
+        "support_hit_at_6_rate": 0.3675
+      },
+      "support_linked_query_averaging": {
+        "queries": 400,
+        "support_hit_at_1": 235,
+        "support_hit_at_6": 361,
+        "paired_gains_at_6": 215,
+        "paired_losses_at_6": 1,
+        "support_hit_at_6_rate": 0.9025
+      },
+      "document_query_averaging": {
+        "queries": 400,
+        "support_hit_at_1": 165,
+        "support_hit_at_6": 351,
+        "paired_gains_at_6": 205,
+        "paired_losses_at_6": 1,
+        "support_hit_at_6_rate": 0.8775
+      },
+      "contrastive_question_channel": {
+        "queries": 400,
+        "support_hit_at_1": 293,
+        "support_hit_at_6": 349,
+        "paired_gains_at_6": 207,
+        "paired_losses_at_6": 5,
+        "support_hit_at_6_rate": 0.8725
+      }
+    },
+    "paired_support_hit_at_6_delta_bootstrap_95_interval": [
+      0.43,
+      0.6325
+    ],
+    "bootstrap_unit": "Ten source-document clusters; not 400 independent observations.",
+    "split": "Fresh query strings generated after the augmented vectors were frozen. Neither these query vectors nor their labels fitted the transform.",
+    "novelty": {
+      "exact_normalized_overlap_with_augmentation_questions": 0,
+      "same_source_documents": true,
+      "semantic_independence_established": false,
+      "mean_nearest_augmentation_query_cosine": 0.8558678064134636,
+      "fresh_queries_with_nearest_augmentation_cosine_at_least_0_95": 41
+    },
+    "limits": [
+      "Synthetic questions from the same augmented documents, not unseen documents or an independent real-user sample.",
+      "Paraphrases and shared source facts can overlap despite different wording.",
+      "Cannot assess non-target regressions because all 400 queries concern augmented documents.",
+      "No answer-generation accuracy was measured."
+    ]
+  },
+  "fixed_passage_probes": {
+    "queries": 1000,
+    "source_documents": 20,
+    "development_queries": 600,
+    "held_out_queries": 400,
+    "development_source_documents": 12,
+    "held_out_source_documents": 8,
+    "metric": "Exact-source-passage occurrence Hit@6, accepting any chunk containing the exact extracted passage.",
+    "cohorts": {
+      "all": {
+        "flat_cosine": {
+          "queries": 1000,
+          "support_hit_at_1": 155,
+          "support_hit_at_6": 358,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.358
+        },
+        "support_linked_query_averaging": {
+          "queries": 1000,
+          "support_hit_at_1": 281,
+          "support_hit_at_6": 510,
+          "paired_gains_at_6": 176,
+          "paired_losses_at_6": 24,
+          "support_hit_at_6_rate": 0.51
+        },
+        "contrastive_question_channel": {
+          "queries": 1000,
+          "support_hit_at_1": 318,
+          "support_hit_at_6": 498,
+          "paired_gains_at_6": 165,
+          "paired_losses_at_6": 25,
+          "support_hit_at_6_rate": 0.498
+        }
+      },
+      "development": {
+        "flat_cosine": {
+          "queries": 600,
+          "support_hit_at_1": 121,
+          "support_hit_at_6": 270,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.45
+        },
+        "support_linked_query_averaging": {
+          "queries": 600,
+          "support_hit_at_1": 204,
+          "support_hit_at_6": 358,
+          "paired_gains_at_6": 101,
+          "paired_losses_at_6": 13,
+          "support_hit_at_6_rate": 0.5966666666666667
+        },
+        "contrastive_question_channel": {
+          "queries": 600,
+          "support_hit_at_1": 222,
+          "support_hit_at_6": 345,
+          "paired_gains_at_6": 92,
+          "paired_losses_at_6": 17,
+          "support_hit_at_6_rate": 0.575
+        }
+      },
+      "held_out": {
+        "flat_cosine": {
+          "queries": 400,
+          "support_hit_at_1": 34,
+          "support_hit_at_6": 88,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.22
+        },
+        "support_linked_query_averaging": {
+          "queries": 400,
+          "support_hit_at_1": 77,
+          "support_hit_at_6": 152,
+          "paired_gains_at_6": 75,
+          "paired_losses_at_6": 11,
+          "support_hit_at_6_rate": 0.38
+        },
+        "contrastive_question_channel": {
+          "queries": 400,
+          "support_hit_at_1": 96,
+          "support_hit_at_6": 153,
+          "paired_gains_at_6": 73,
+          "paired_losses_at_6": 8,
+          "support_hit_at_6_rate": 0.3825
+        }
+      },
+      "held_out_augmented_sources": {
+        "flat_cosine": {
+          "queries": 200,
+          "support_hit_at_1": 18,
+          "support_hit_at_6": 46,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.23
+        },
+        "support_linked_query_averaging": {
+          "queries": 200,
+          "support_hit_at_1": 64,
+          "support_hit_at_6": 118,
+          "paired_gains_at_6": 74,
+          "paired_losses_at_6": 2,
+          "support_hit_at_6_rate": 0.59
+        },
+        "contrastive_question_channel": {
+          "queries": 200,
+          "support_hit_at_1": 82,
+          "support_hit_at_6": 116,
+          "paired_gains_at_6": 73,
+          "paired_losses_at_6": 3,
+          "support_hit_at_6_rate": 0.58
+        }
+      },
+      "unmodified_evidence_witness": {
+        "flat_cosine": {
+          "queries": 483,
+          "support_hit_at_1": 94,
+          "support_hit_at_6": 183,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.37888198757763975
+        },
+        "support_linked_query_averaging": {
+          "queries": 483,
+          "support_hit_at_1": 76,
+          "support_hit_at_6": 163,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 20,
+          "support_hit_at_6_rate": 0.33747412008281574
+        },
+        "contrastive_question_channel": {
+          "queries": 483,
+          "support_hit_at_1": 80,
+          "support_hit_at_6": 173,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 10,
+          "support_hit_at_6_rate": 0.3581780538302277
+        }
+      },
+      "held_out_unmodified_evidence_witness": {
+        "flat_cosine": {
+          "queries": 196,
+          "support_hit_at_1": 16,
+          "support_hit_at_6": 42,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 0,
+          "support_hit_at_6_rate": 0.21428571428571427
+        },
+        "support_linked_query_averaging": {
+          "queries": 196,
+          "support_hit_at_1": 13,
+          "support_hit_at_6": 33,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 9,
+          "support_hit_at_6_rate": 0.1683673469387755
+        },
+        "contrastive_question_channel": {
+          "queries": 196,
+          "support_hit_at_1": 14,
+          "support_hit_at_6": 37,
+          "paired_gains_at_6": 0,
+          "paired_losses_at_6": 5,
+          "support_hit_at_6_rate": 0.18877551020408162
+        }
+      }
+    },
+    "split": "Development-only method selection; held-out labels were reserved for this tuning round. All probes had appeared in earlier aggregate diagnostics.",
+    "limits": [
+      "Verbatim 12/40-token source excerpts favor lexical overlap.",
+      "Documents used for source-derived augmentation can still contribute held-out probes; this is transductive evaluation.",
+      "Linked documents and repeated probes reduce the number of independent observations."
+    ],
+    "non_target_regression": "Across 483 probes whose exact evidence lies entirely outside augmented documents, averaging loses20 hits and the contrastive channel loses10; neither gains a hit."
+  },
+  "in_bank_replay": {
+    "queries": 400,
+    "metrics": {
+      "flat_cosine": {
+        "queries": 400,
+        "support_hit_at_1": 62,
+        "support_hit_at_6": 160,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0,
+        "support_hit_at_6_rate": 0.4
+      },
+      "support_linked_query_averaging": {
+        "queries": 400,
+        "support_hit_at_1": 339,
+        "support_hit_at_6": 387,
+        "paired_gains_at_6": 227,
+        "paired_losses_at_6": 0,
+        "support_hit_at_6_rate": 0.9675
+      },
+      "self_match_query_proxy": {
+        "queries": 400,
+        "support_hit_at_1": 400,
+        "support_hit_at_6": 400,
+        "paired_gains_at_6": 240,
+        "paired_losses_at_6": 0,
+        "support_hit_at_6_rate": 1.0
+      }
+    },
+    "headline_eligible": false,
+    "warning": "The evaluated questions built the augmentation bank. The query-proxy score includes each query itself, giving self-match cosine1. A 400/400 replay score is not generalization or 100% retrieval accuracy."
+  },
+  "hierarchy_and_lexical_diagnostic": {
+    "metrics": {
+      "all": {
+        "flat_cosine": {
+          "queries": 1000,
+          "exact_passage_hit_at_6": 358
+        },
+        "document_exemplar_top20": {
+          "queries": 1000,
+          "exact_passage_hit_at_6": 351
+        },
+        "document_bm25_top20_chunk_bm25": {
+          "queries": 1000,
+          "exact_passage_hit_at_6": 959
+        },
+        "global_bm25": {
+          "queries": 1000,
+          "exact_passage_hit_at_6": 969
+        }
+      },
+      "held_out": {
+        "flat_cosine": {
+          "queries": 400,
+          "exact_passage_hit_at_6": 88
+        },
+        "document_exemplar_top20": {
+          "queries": 400,
+          "exact_passage_hit_at_6": 85
+        },
+        "document_bm25_top20_chunk_bm25": {
+          "queries": 400,
+          "exact_passage_hit_at_6": 370
+        },
+        "global_bm25": {
+          "queries": 400,
+          "exact_passage_hit_at_6": 381
+        }
+      }
+    },
+    "interpretation": "The selected dense document route did not beat flat cosine on held-out passage probes. Lexical matching performs strongly on copied passages; this does not establish superiority for natural questions.",
+    "dense_route_definition": "Choose twenty documents using up to three original chunk exemplars per document, then rank their chunks with original cosine.",
+    "selected_lexical_route_definition": "Choose twenty documents by document BM25, then rank their chunks by BM25."
+  },
+  "claims_not_supported": [
+    "Universal improvement across corpora.",
+    "100% retrieval or answer accuracy.",
+    "An unseen-document generalization result.",
+    "A unique invention or established novelty claim.",
+    "Production traffic or end-to-end assistant improvements inferred from these retrieval-only experiments."
+  ],
+  "verification": {
+    "raw_per_query_counts_recomputed": true,
+    "topk_support_intersections_recomputed": true,
+    "paired_gains_and_losses_recomputed": true,
+    "fresh_exact_text_overlap_recomputed": true,
+    "formulas_checked_against_implementation": true,
+    "new_api_calls": 0
+  }
+}

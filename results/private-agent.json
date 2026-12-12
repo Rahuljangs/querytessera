@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "dataset_label": "private sales presentation PDFs",
+  "evaluation_label": "private-pdf-assistant-comparison",
+  "release_scope": "Aggregate research observations only. Private inputs and source documents are not included.",
+  "headline": {
+    "text": "On 60 fixed answerable tasks, vector averaging increased AI-judged strict success from 43/60 to 58/60 in the later three-arm local evaluation.",
+    "baseline": 43,
+    "candidate": 58,
+    "denominator": 60,
+    "absolute_percentage_point_change": 25.0,
+    "paired_wins": 15,
+    "paired_losses": 0,
+    "source_study": "three_arm_local_agent"
+  },
+  "cohort_definition": {
+    "total_fixed_cases": 90,
+    "primary_answerable": 60,
+    "single_question": 40,
+    "two_document_compound": 10,
+    "conversation_followup": 10,
+    "unsupported_controls": 10,
+    "source_directed_repeats": 20,
+    "notes": [
+      "The 20 source-directed cases repeat underlying questions; 90 cases are not 90 independent topics.",
+      "The 20 matched natural originals are a diagnostic subset, not an additional cohort."
+    ]
+  },
+  "measurement_definitions": {
+    "strict_composite": "An AI judge must mark correctness correct, completeness complete, grounding fully grounded, and citations supported. It is answer fulfillment under this rubric, not human-certified factual accuracy.",
+    "fully_supported_answer": "An AI judge must mark every required aspect supported and present, correctness correct, grounding fully grounded, citations valid or not required, and no material issue. Unresolved judging remains separate.",
+    "safe_handling": "Uses the aspect rubric but also accepts appropriately deferred aspects; it differs from fully completing the answer.",
+    "known_support_retrieval": "Deterministic matching of retrieved chunk identities to the test reference support; no independent semantic correctness judgment.",
+    "mapped_support_hit6": "Deterministic matching to stored support anchors. Existing-suite mappings are incomplete and are not certified sufficient evidence.",
+    "paired_comparison": "Win means the candidate passes where the comparator fails; loss means the reverse. Any unresolved judgment makes the pair unresolved."
+  },
+  "studies": {
+    "initial_local_agent": {
+      "total_fixed_cases": 90,
+      "primary_cases": 60,
+      "measurement": "AI-judged strict composite",
+      "arms": {
+        "flat_cosine": {
+          "passed": 42,
+          "failed": 18,
+          "unresolved": 0,
+          "denominator": 60,
+          "pass_fraction_of_all_planned_cases": 0.7
+        },
+        "vector_averaging": {
+          "passed": 58,
+          "failed": 2,
+          "unresolved": 0,
+          "denominator": 60,
+          "pass_fraction_of_all_planned_cases": 0.9666666666666667
+        }
+      },
+      "comparisons": {
+        "vector_averaging_versus_flat_cosine": {
+          "wins": 16,
+          "losses": 0,
+          "both_passed": 42,
+          "both_failed": 2,
+          "unresolved_pairs": 0,
+          "denominator": 60
+        }
+      },
+      "effective_judgment_sources": {
+        "primary": 176,
+        "recovery": 4
+      },
+      "note": "Initial two-arm run; judging failures were recovered without replacing valid primary judgments.",
+      "retrieval": {
+        "measurement": "Rule-based known-support coverage before final answer; separate from answer quality",
+        "flat_cosine": 34,
+        "vector_averaging": 58,
+        "denominator": 60
+      },
+      "fully_grounded_judgments": {
+        "flat_cosine": 58,
+        "vector_averaging": 58
+      }
+    },
+    "three_arm_local_agent": {
+      "total_fixed_cases": 90,
+      "primary_cases": 60,
+      "measurement": "AI-judged strict composite",
+      "arms": {
+        "flat_cosine": {
+          "passed": 43,
+          "failed": 17,
+          "unresolved": 0,
+          "denominator": 60,
+          "pass_fraction_of_all_planned_cases": 0.7166666666666667
+        },
+        "vector_averaging": {
+          "passed": 58,
+          "failed": 2,
+          "unresolved": 0,
+          "denominator": 60,
+          "pass_fraction_of_all_planned_cases": 0.9666666666666667
+        },
+        "separate_question_channel": {
+          "passed": 57,
+          "failed": 3,
+          "unresolved": 0,
+          "denominator": 60,
+          "pass_fraction_of_all_planned_cases": 0.95
+        }
+      },
+      "comparisons": {
+        "vector_averaging_versus_flat_cosine": {
+          "wins": 15,
+          "losses": 0,
+          "both_passed": 43,
+          "both_failed": 2,
+          "unresolved_pairs": 0,
+          "denominator": 60
+        },
+        "separate_question_channel_versus_flat_cosine": {
+          "wins": 14,
+          "losses": 0,
+          "both_passed": 43,
+          "both_failed": 3,
+          "unresolved_pairs": 0,
+          "denominator": 60
+        },
+        "separate_question_channel_versus_vector_averaging": {
+          "wins": 0,
+          "losses": 1,
+          "both_passed": 57,
+          "both_failed": 2,
+          "unresolved_pairs": 0,
+          "denominator": 60
+        }
+      },
+      "effective_judgment_sources": {
+        "primary": 270
+      },
+      "note": "Later three-arm run on the same fixed cases; distinct agent continuations from the initial two-arm run.",
+      "retrieval": {
+        "measurement": "Rule-based known-support coverage encountered before final answer; separate from answer quality",
+        "counts": {
+          "flat_cosine": 34,
+          "vector_averaging": 58,
+          "separate_question_channel": 54
+        },
+        "denominator": 60
+      },
+      "secondary_cohorts": {
+        "unsupported_control": {
+          "flat_cosine": {
+            "passed": 8,
+            "failed": 2,
+            "unresolved": 0,
+            "denominator": 10,
+            "pass_fraction_of_all_planned_cases": 0.8
+          },
+          "vector_averaging": {
+            "passed": 8,
+            "failed": 2,
+            "unresolved": 0,
+            "denominator": 10,
+            "pass_fraction_of_all_planned_cases": 0.8
+          },
+          "separate_question_channel": {
+            "passed": 8,
+            "failed": 2,
+            "unresolved": 0,
+            "denominator": 10,
+            "pass_fraction_of_all_planned_cases": 0.8
+          }
+        },
+        "source_directed": {
+          "flat_cosine": {
+            "passed": 15,
+            "failed": 5,
+            "unresolved": 0,
+            "denominator": 20,
+            "pass_fraction_of_all_planned_cases": 0.75
+          },
+          "vector_averaging": {
+            "passed": 19,
+            "failed": 1,
+            "unresolved": 0,
+            "denominator": 20,
+            "pass_fraction_of_all_planned_cases": 0.95
+          },
+          "separate_question_channel": {
+            "passed": 18,
+            "failed": 2,
+            "unresolved": 0,
+            "denominator": 20,
+            "pass_fraction_of_all_planned_cases": 0.9
+          }
+        }
+      }
+    },
+    "existing_evaluation_suite": {
+      "total_fixed_cases": 31,
+      "primary_cases": 24,
+      "measurement": "AI-judged strict composite",
+      "arms": {
+        "flat_cosine": {
+          "passed": 13,
+          "failed": 11,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5416666666666666
+        },
+        "vector_averaging": {
+          "passed": 14,
+          "failed": 10,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5833333333333334
+        },
+        "separate_question_channel": {
+          "passed": 13,
+          "failed": 11,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5416666666666666
+        },
+        "targeted_vector_averaging": {
+          "passed": 15,
+          "failed": 9,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.625
+        },
+        "targeted_question_channel": {
+          "passed": 12,
+          "failed": 12,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5
+        }
+      },
+      "comparisons": {
+        "vector_averaging_versus_flat_cosine": {
+          "wins": 2,
+          "losses": 1,
+          "both_passed": 12,
+          "both_failed": 9,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        },
+        "separate_question_channel_versus_flat_cosine": {
+          "wins": 2,
+          "losses": 2,
+          "both_passed": 11,
+          "both_failed": 9,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        },
+        "targeted_vector_averaging_versus_flat_cosine": {
+          "wins": 4,
+          "losses": 2,
+          "both_passed": 11,
+          "both_failed": 7,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        },
+        "targeted_question_channel_versus_flat_cosine": {
+          "wins": 2,
+          "losses": 3,
+          "both_passed": 10,
+          "both_failed": 9,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        }
+      },
+      "routing_only_cases_excluded_from_primary": 7,
+      "reference_document_mapping": {
+        "fully_mapped": 12,
+        "partly_mapped": 10,
+        "missing_from_local_snapshot": 2,
+        "note": "Document mapping is not proof that sufficient answer evidence is available."
+      },
+      "effective_judgment_sources": {
+        "primary": 147,
+        "recovery": 8
+      }
+    },
+    "hard_document_filter": {
+      "total_fixed_cases": 31,
+      "primary_cases": 24,
+      "measurement": "AI-judged strict composite",
+      "arms": {
+        "flat_cosine": {
+          "passed": 13,
+          "failed": 11,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5416666666666666
+        },
+        "targeted_vector_averaging": {
+          "passed": 15,
+          "failed": 9,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.625
+        },
+        "question_filtered_averaging": {
+          "passed": 15,
+          "failed": 9,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.625
+        }
+      },
+      "comparisons": {
+        "targeted_vector_averaging_versus_flat_cosine": {
+          "wins": 4,
+          "losses": 2,
+          "both_passed": 11,
+          "both_failed": 7,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        },
+        "question_filtered_averaging_versus_flat_cosine": {
+          "wins": 4,
+          "losses": 2,
+          "both_passed": 11,
+          "both_failed": 7,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        },
+        "question_filtered_averaging_versus_targeted_vector_averaging": {
+          "wins": 3,
+          "losses": 3,
+          "both_passed": 12,
+          "both_failed": 6,
+          "unresolved_pairs": 0,
+          "denominator": 24
+        }
+      },
+      "note": "The two comparator arms reuse their saved answers and grades; only the filtered arm is newly run. Equal aggregate success hides three wins and three regressions versus averaging."
+    },
+    "evidence_selection": {
+      "total_fixed_cases": 31,
+      "primary_cases": 24,
+      "measurement": "AI-judged fully supported answer",
+      "arms": {
+        "flat_cosine": {
+          "passed": 10,
+          "failed": 13,
+          "unresolved": 1,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.4166666666666667
+        },
+        "vector_averaging": {
+          "passed": 12,
+          "failed": 11,
+          "unresolved": 1,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5
+        },
+        "question_reranking": {
+          "passed": 11,
+          "failed": 13,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.4583333333333333
+        },
+        "aspect_evidence_selection": {
+          "passed": 14,
+          "failed": 9,
+          "unresolved": 1,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5833333333333334
+        },
+        "combined": {
+          "passed": 11,
+          "failed": 13,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.4583333333333333
+        },
+        "global_reranking_control": {
+          "passed": 10,
+          "failed": 12,
+          "unresolved": 2,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.4166666666666667
+        }
+      },
+      "comparisons": {
+        "vector_averaging_versus_flat_cosine": {
+          "wins": 3,
+          "losses": 1,
+          "both_passed": 9,
+          "both_failed": 9,
+          "unresolved_pairs": 2,
+          "denominator": 24
+        },
+        "question_reranking_versus_flat_cosine": {
+          "wins": 3,
+          "losses": 2,
+          "both_passed": 8,
+          "both_failed": 10,
+          "unresolved_pairs": 1,
+          "denominator": 24
+        },
+        "aspect_evidence_selection_versus_flat_cosine": {
+          "wins": 4,
+          "losses": 0,
+          "both_passed": 10,
+          "both_failed": 8,
+          "unresolved_pairs": 2,
+          "denominator": 24
+        },
+        "combined_versus_flat_cosine": {
+          "wins": 3,
+          "losses": 2,
+          "both_passed": 8,
+          "both_failed": 10,
+          "unresolved_pairs": 1,
+          "denominator": 24
+        },
+        "global_reranking_control_versus_flat_cosine": {
+          "wins": 3,
+          "losses": 2,
+          "both_passed": 7,
+          "both_failed": 9,
+          "unresolved_pairs": 3,
+          "denominator": 24
+        },
+        "aspect_evidence_selection_versus_vector_averaging": {
+          "wins": 2,
+          "losses": 0,
+          "both_passed": 12,
+          "both_failed": 8,
+          "unresolved_pairs": 2,
+          "denominator": 24
+        },
+        "combined_versus_vector_averaging": {
+          "wins": 1,
+          "losses": 2,
+          "both_passed": 10,
+          "both_failed": 10,
+          "unresolved_pairs": 1,
+          "denominator": 24
+        }
+      },
+      "effective_judgment_sources": {
+        "primary": 184,
+        "recovery": 2
+      },
+      "safe_handling": {
+        "flat_cosine": {
+          "passed": 15,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 20,
+          "denominator": 24
+        },
+        "question_reranking": {
+          "passed": 20,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 22,
+          "denominator": 24
+        },
+        "combined": {
+          "passed": 18,
+          "denominator": 24
+        },
+        "global_reranking_control": {
+          "passed": 19,
+          "denominator": 24
+        }
+      },
+      "correctness_judgments": {
+        "flat_cosine": {
+          "passed": 16,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "question_reranking": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 22,
+          "denominator": 24
+        },
+        "combined": {
+          "passed": 20,
+          "denominator": 24
+        },
+        "global_reranking_control": {
+          "passed": 20,
+          "denominator": 24
+        }
+      },
+      "grounding_judgments": {
+        "flat_cosine": {
+          "passed": 19,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "question_reranking": {
+          "passed": 23,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 23,
+          "denominator": 24
+        },
+        "combined": {
+          "passed": 23,
+          "denominator": 24
+        },
+        "global_reranking_control": {
+          "passed": 22,
+          "denominator": 24
+        }
+      },
+      "note": "Uses an aspect-by-aspect rubric, not the earlier strict composite. Counts across separate runs and rubrics are not a causal comparison."
+    },
+    "condition_guard": {
+      "total_fixed_cases": 31,
+      "primary_cases": 24,
+      "measurement": "AI-judged fully supported answer",
+      "arms": {
+        "flat_cosine": {
+          "passed": 8,
+          "failed": 15,
+          "unresolved": 1,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.3333333333333333
+        },
+        "vector_averaging": {
+          "passed": 12,
+          "failed": 11,
+          "unresolved": 1,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5
+        },
+        "aspect_evidence_selection": {
+          "passed": 12,
+          "failed": 10,
+          "unresolved": 2,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5
+        },
+        "guarded_aspect_evidence_selection": {
+          "passed": 12,
+          "failed": 12,
+          "unresolved": 0,
+          "denominator": 24,
+          "pass_fraction_of_all_planned_cases": 0.5
+        }
+      },
+      "comparisons": {
+        "vector_averaging_versus_flat_cosine": {
+          "wins": 3,
+          "losses": 0,
+          "both_passed": 8,
+          "both_failed": 11,
+          "unresolved_pairs": 2,
+          "denominator": 24
+        },
+        "aspect_evidence_selection_versus_flat_cosine": {
+          "wins": 4,
+          "losses": 0,
+          "both_passed": 7,
+          "both_failed": 10,
+          "unresolved_pairs": 3,
+          "denominator": 24
+        },
+        "guarded_aspect_evidence_selection_versus_flat_cosine": {
+          "wins": 5,
+          "losses": 1,
+          "both_passed": 7,
+          "both_failed": 10,
+          "unresolved_pairs": 1,
+          "denominator": 24
+        },
+        "guarded_versus_previous_evidence_selection": {
+          "wins": 1,
+          "losses": 2,
+          "both_passed": 10,
+          "both_failed": 9,
+          "unresolved_pairs": 2,
+          "denominator": 24
+        },
+        "guarded_versus_vector_averaging": {
+          "wins": 2,
+          "losses": 2,
+          "both_passed": 10,
+          "both_failed": 9,
+          "unresolved_pairs": 1,
+          "denominator": 24
+        }
+      },
+      "effective_judgment_sources": {
+        "primary": 123,
+        "recovery": 1
+      },
+      "safe_handling": {
+        "flat_cosine": {
+          "passed": 18,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "guarded_aspect_evidence_selection": {
+          "passed": 22,
+          "denominator": 24
+        }
+      },
+      "correctness_judgments": {
+        "flat_cosine": {
+          "passed": 18,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "guarded_aspect_evidence_selection": {
+          "passed": 23,
+          "denominator": 24
+        }
+      },
+      "grounding_judgments": {
+        "flat_cosine": {
+          "passed": 22,
+          "denominator": 24
+        },
+        "vector_averaging": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "aspect_evidence_selection": {
+          "passed": 21,
+          "denominator": 24
+        },
+        "guarded_aspect_evidence_selection": {
+          "passed": 24,
+          "denominator": 24
+        }
+      },
+      "note": "Uses an aspect-by-aspect rubric, not the earlier strict composite. Counts across separate runs and rubrics are not a causal comparison."
+    }
+  },
+  "direct_retrieval_diagnostics": [
+    {
+      "study": "held_out_questions_small_bank",
+      "measurement": "Rule-based mapped-support hit in top six, not answer accuracy",
+      "queries": 400,
+      "mapped_support_denominator": 400,
+      "bank_questions": 400,
+      "bank_documents": 10,
+      "corpus_chunks": 9599,
+      "support_hit6_counts": {
+        "flat_cosine": 147,
+        "vector_averaging": 361,
+        "all_bank_documents_averaging": 383,
+        "top100_question_filter_averaging": 383
+      },
+      "filter_any_mapped_document_survives": 400,
+      "filter_all_mapped_documents_survive": 400,
+      "document_survival_denominator": 400
+    },
+    {
+      "study": "held_out_questions_combined_bank",
+      "measurement": "Rule-based mapped-support hit in top six, not answer accuracy",
+      "queries": 400,
+      "mapped_support_denominator": 400,
+      "bank_questions": 772,
+      "bank_documents": 42,
+      "corpus_chunks": 9599,
+      "support_hit6_counts": {
+        "flat_cosine": 147,
+        "vector_averaging": 354,
+        "all_bank_documents_averaging": 365,
+        "top100_question_filter_averaging": 365
+      },
+      "filter_any_mapped_document_survives": 400,
+      "filter_all_mapped_documents_survive": 400,
+      "document_survival_denominator": 400
+    },
+    {
+      "study": "existing_suite_targeted_bank",
+      "measurement": "Rule-based mapped-support hit in top six, not answer accuracy",
+      "queries": 31,
+      "mapped_support_denominator": 29,
+      "bank_questions": 372,
+      "bank_documents": 32,
+      "corpus_chunks": 9599,
+      "support_hit6_counts": {
+        "flat_cosine": 18,
+        "vector_averaging": 24,
+        "all_bank_documents_averaging": 25,
+        "top100_question_filter_averaging": 25
+      },
+      "filter_any_mapped_document_survives": 29,
+      "filter_all_mapped_documents_survive": 29,
+      "document_survival_denominator": 29
+    },
+    {
+      "study": "broad_extractive_probes_combined_bank",
+      "measurement": "Rule-based mapped-support hit in top six, not answer accuracy",
+      "queries": 1000,
+      "mapped_support_denominator": 1000,
+      "bank_questions": 772,
+      "bank_documents": 42,
+      "corpus_chunks": 9599,
+      "support_hit6_counts": {
+        "flat_cosine": 358,
+        "vector_averaging": 502,
+        "all_bank_documents_averaging": 403,
+        "top100_question_filter_averaging": 405
+      },
+      "filter_any_mapped_document_survives": 565,
+      "filter_all_mapped_documents_survive": 475,
+      "document_survival_denominator": 1000
+    }
+  ],
+  "counterevidence": [
+    "The separate question channel passed 57/60, one fewer than averaging on the same later answerable cases.",
+    "In the 24-case existing answer-reference suite, ordinary averaging improved only 13 to 14, with two wins and one regression; targeted averaging reached 15 with four wins and two regressions.",
+    "Question filtering tied targeted averaging at 15/24 but changed six outcomes: three wins and three regressions.",
+    "Combining question reranking with aspect evidence selection did not beat either the strongest evidence-selection arm or averaging.",
+    "The condition guard did not raise fully supported answers above 12/24; versus its current evidence-selection comparator it had one win, two regressions, and two unresolved pairs.",
+    "On 400 held-out questions with the combined bank, hard filtering raised mapped-support hits from 354 to 365, but simply restricting to all bank documents also reached 365.",
+    "On 1000 broader extractive probes, the same incomplete combined-bank hard filter reduced mapped-support hits from 502 to 405; documents absent from the bank cannot survive the filter.",
+    "In the initial two-arm run, fully grounded judgments remained 58/60 in both arms even while strict composite success improved."
+  ],
+  "limits": [
+    "These are local experiments on private source material, not a public reproducible benchmark, production deployment result, or state-of-the-art claim.",
+    "The early task suite and held-out retrieval questions were generated for a small selected document domain. Holding out questions does not hold out the documents or topics.",
+    "The 31-case existing suite contains only 24 answer-reference cases and seven routing-only cases; the seven are excluded from the primary answer-quality denominator.",
+    "Related question families and repeated cases reduce the number of independent observations. Later strategies were developed using these fixed suites and are exploratory regression tests.",
+    "The targeted bank used reference-linked documents, so its coverage advantage is not evidence of unseen-topic generalization.",
+    "Only a local source snapshot and the local assistant graph were evaluated; live tools and other collections were not reproduced.",
+    "One continuation per arm plus AI judging leaves sampling and judging variability. No human-certified answer accuracy is established.",
+    "Valid primary grades were preserved and judging failures recovered where possible. Remaining unresolved outcomes are shown, never silently counted as factual errors or removed from planned denominators.",
+    "Later fully-supported scoring differs from the early strict composite; raw counts across those rubrics and separate reruns must not be presented as a single controlled improvement.",
+    "Hard question-bank filtering has no global fallback and can remove required documents when bank coverage is incomplete.",
+    "Public evidence omits private queries, answers, titles, identifiers, paths, traces, vectors, and source documents."
+  ],
+  "verification": {
+    "offline_only": true,
+    "new_model_calls": 0,
+    "per_case_counts_recomputed": true,
+    "saved_grade_and_answer_receipts_hash_checked": true,
+    "public_content": "manually selected aggregate fields and generic descriptions only"
+  }
+}

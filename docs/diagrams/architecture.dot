@@ -1,0 +1,28 @@
+digraph QueryTessera {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.35", nodesep="0.30", ranksep="0.40", fontname="Helvetica", label="QUERYTESSERA  /  FROM QUESTIONS TO EVIDENCE", labelloc=t, fontsize=17, fontcolor="#163043"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, color="#cbd5e1", fillcolor="#f1f5f9", fontcolor="#163043", margin="0.20,0.14"];
+  edge [color="#64748b", arrowsize=0.7];
+  source [label="Authorized source\nDocument + revision + original chunks"];
+  views [label="Generate grounded query views\nExternal generator + training-only style"];
+  links [label="Validate support links\nEach question points to evidence"];
+  bank [label="Embed and freeze the bank\nExternal embedding provider"];
+  original [label="Keep original chunk vectors\nPreserve source text and citations"];
+  source -> views -> links -> bank;
+  source -> original;
+  inputs [label="Prepare a fixed comparison\nOriginal vectors + frozen bank + incoming query"];
+  subgraph cluster_methods {
+    label="NUMERICAL METHODS INCLUDED IN THIS REPOSITORY";
+    fontname="Helvetica"; fontsize=12; fontcolor="#0f766e"; color="#99c9c1"; style="rounded"; margin=18;
+    flat [label="Flat cosine\nUnchanged control", fillcolor="#e2e8f0"];
+    blend [label="Blend query centroids\nDocument-wide or support-linked", fillcolor="#def3ef", color="#0f766e"];
+    channel [label="Separate question channel\nSource cosine + contrastive margin", fillcolor="#def3ef", color="#0f766e"];
+    {rank=same; flat; blend; channel;}
+  }
+  original -> inputs; bank -> inputs;
+  inputs -> flat [label="source only", fontsize=10, fontname="Helvetica"];
+  inputs -> blend; inputs -> channel;
+  ranked [label="Rank original source chunks\nCompare gains, losses and untouched documents"];
+  flat -> ranked; blend -> ranked; channel -> ranked;
+  answer [label="Answer from original evidence\nExternal assistant; evaluate answers separately"];
+  ranked -> answer;
+}

@@ -1,0 +1,157 @@
+{
+  "project": "QueryTessera",
+  "scope": "Generic reference code, fictional example and aggregate-only research results",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 507,
+      "sha256": "769d04a2e142778e8a83dc4879e38b329266430301ca7478e54ea1f58c74a896"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 92,
+      "sha256": "724fa2d32da1739213383ac40266a72ff19c74a7056e23523d48cdadbca7959d"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2048,
+      "sha256": "e18fdaea4f2fa9ba87f8a808bf6fab8593ed42d262e8de5418f8538eb0e334dd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7763,
+      "sha256": "bfaf3b98c07557a27c28b8e52877432ac7826838802f7e2cf833ef38a3234795"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1846,
+      "sha256": "4600b5b8a9e4cec1ef6e15e7e889dcea1f80595d96f95aa8ac5fa6de09d7b3ad"
+    },
+    {
+      "path": "assets/retrieval-results.svg",
+      "bytes": 11856,
+      "sha256": "ecd7e1cf762a48908ecc5c372ff4487f6fe2dd74586a226b2f7b47bc6b699328"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 7454,
+      "sha256": "3a299a327df269e2817fc6dde36f59b8ffd4a278c8c6e39f90c7be4deca18d89"
+    },
+    {
+      "path": "docs/diagrams/architecture.dot",
+      "bytes": 1951,
+      "sha256": "8bb3a4b0439290169250d8b8991a63e19e4036ae2f0d028b70e7ffbdb2769470"
+    },
+    {
+      "path": "docs/diagrams/architecture.svg",
+      "bytes": 15284,
+      "sha256": "14204140abf24bbf6fedc25388a28aec463a6424913d628e8dfdd82d3d00cea6"
+    },
+    {
+      "path": "docs/evaluation.md",
+      "bytes": 5908,
+      "sha256": "73bf2d152f830972f084b7c022265622476f2d41c1c990be26d5fc7ba8380e89"
+    },
+    {
+      "path": "docs/related-work.md",
+      "bytes": 1963,
+      "sha256": "4fd07882f26a9dd9e53d5dc0d4fe39f46db455a2348965c35651a5039c0bdd10"
+    },
+    {
+      "path": "docs/release-notes.md",
+      "bytes": 3771,
+      "sha256": "51f81506483e4ac54147151568d95065fe5f53f76677e36f67d8ccc2ce772819"
+    },
+    {
+      "path": "docs/results.md",
+      "bytes": 11943,
+      "sha256": "5cf88bb0fccc447f7d160ff1d98f20e980759fec96fb53bfe14b74727b5a96e1"
+    },
+    {
+      "path": "examples/demo.py",
+      "bytes": 2474,
+      "sha256": "120ff6c0153f2fe208f33b79d6ef501a13ac695062cb6ef91d016573c2c0e8df"
+    },
+    {
+      "path": "prompts/generate-query-views.md",
+      "bytes": 2505,
+      "sha256": "fbbc65082323fb48090a6d8e70028118686c0ba2475aab9a291dcc5d7e89edae"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 506,
+      "sha256": "6d8f320eadecced1a7ef3cbef6bc449ce35150f7ab00ab62a5e5e2d19f9fe2dc"
+    },
+    {
+      "path": "results/private-agent.json",
+      "bytes": 25997,
+      "sha256": "7efce4c76306b289ee7135dac3e1e86ecf343b88c6963128cbe9aa7b21c3c9e1"
+    },
+    {
+      "path": "results/private-retrieval.json",
+      "bytes": 13490,
+      "sha256": "008ac03e14b8539b41e52a3169ba402d88ec5fb379c853275e5df170dfcf0ebf"
+    },
+    {
+      "path": "results/scifact.json",
+      "bytes": 10042,
+      "sha256": "4e5afaa882024e7f00113264b8b26facd992fb23c585275b75414a7f2f169ee6"
+    },
+    {
+      "path": "scripts/package_release.py",
+      "bytes": 6036,
+      "sha256": "57acd103a4a9212da90c2bed066ccb8b85e28a93882169feb597177a75e8a3a7"
+    },
+    {
+      "path": "scripts/plot_results.py",
+      "bytes": 2798,
+      "sha256": "f8e92f57fc101fbf514dd8f39489df3e07400367fd4d5650f5c90b5a1ae7a170"
+    },
+    {
+      "path": "src/querytessera/__init__.py",
+      "bytes": 577,
+      "sha256": "f7917ca8e7146042cf83d25075f54b14ec36af4a8b4cf2dbb9819fddcb78d294"
+    },
+    {
+      "path": "src/querytessera/_validation.py",
+      "bytes": 3812,
+      "sha256": "06719443d181c572ead09a373a7c8859961222a9f585b615ddafe0978af97ccb"
+    },
+    {
+      "path": "src/querytessera/metrics.py",
+      "bytes": 3872,
+      "sha256": "2b4a4a7343e67aebfdb5d8778041fa55aaddb32d92369f3468cfd76eb3fe5dea"
+    },
+    {
+      "path": "src/querytessera/ranking.py",
+      "bytes": 7416,
+      "sha256": "30f6ca6197bea707beb21a74b6fb5ac6751dc4b02609ce3825c62cc382d7f019"
+    },
+    {
+      "path": "src/querytessera/vectors.py",
+      "bytes": 6151,
+      "sha256": "cad1b6835e76c639fc7cf3f695a7480175340454a25c0cf06c83f5a8d12eb7e8"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "bytes": 3190,
+      "sha256": "274747959ebbbcef529f3a16cb162c19eee7ac0862f929e3235a8100c29623c5"
+    },
+    {
+      "path": "tests/test_ranking.py",
+      "bytes": 4300,
+      "sha256": "b31b7d98239f422dca320f6244f4cfb5ed3b5d480e2a8a6d4f7617954925d938"
+    },
+    {
+      "path": "tests/test_support_links.py",
+      "bytes": 3790,
+      "sha256": "a6d2e3d33fee5e7a7a7c9a94cc29912336456cefb11be0c180407e0302e3b9e4"
+    },
+    {
+      "path": "tests/test_vectors.py",
+      "bytes": 4166,
+      "sha256": "dd3fc3f362a4c1573524e84ae833faad739540e500a8dbcc78132acb0a95727a"
+    }
+  ]
+}
