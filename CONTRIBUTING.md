@@ -31,4 +31,4 @@ python scripts/package_release.py
 
 The output must be outside the repository and must not already exist. Keep local environments and raw experiment outputs outside the release. The archive manifest identifies every packaged file by its SHA-256 hash.
 
-No software license has been selected. Repository visibility and licensing are separate decisions; this private preview is not an open-source release.
+The reference implementation and documentation are MIT licensed. Contributions must be material you are authorized to share under that license; third-party dependencies retain their own licenses.
