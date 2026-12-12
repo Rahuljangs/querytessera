@@ -1,0 +1,1019 @@
+{
+  "review_method": "Post-freeze independent agent audit of complete reference questions/answers and original retrieved source text; not independent human relevance labeling.",
+  "data_sha256": "b1b41aebaafe69d2845649aa657d50e3d145868b877efa05c359a357e344278f",
+  "results_sha256": "c5780882435a3241b8267fe643c8e60d8370edbf06a632866922c9787ed99479",
+  "scope": "All seven test queries whose support-linked MRR@10 differs from dense. Additionally inspected four remaining labeled test misses to identify an illustrative unresolved failure; no labels, banks or settings changed.",
+  "changed_mrr_query_ids": [
+    "DEV_Q123",
+    "DEV_Q025",
+    "DEV_Q221",
+    "DEV_Q140",
+    "DEV_Q288",
+    "DEV_Q141",
+    "DEV_Q162"
+  ],
+  "cases": [
+    {
+      "query_id": "DEV_Q123",
+      "reference_question": "Resource registry with IIB\n\n\n\nHi Team, \n\nI do had a scenario to be accomplished in IIB, in which one input should be passed from MQ and the other should be passed from FILE(for this i have been using Resource Registry Concept) and in order to specify mrc file i have modified dtx.ini file which is located in Integration server Insatllation directory but when the flow has been deployed an exception is being raised with the error message stating \"Source not found\" .\n\nFYI - When i tried the RR from Design Studio it is working absolutely fine.\n\nIs there something i need to configure/modify so that the mrc file will be accessible to the map in IIB flow as well.",
+      "reference_answer": "WebSphere Transformation Extender maps that are called from WebSphere Message Broker can use the WebSphere Transformation Extender Resource Registry. WebSphere Message Broker itself does not provide any facility for working with resource registries in areas of the message flow outside of the WebSphere Transformation Extender plugin.",
+      "reference_document_id": "swg21419540.txt",
+      "mechanical_support_ids": [
+        "swg21419540.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          325,
+          659
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 0.0,
+          "support_mrr10": 0.0,
+          "document_hit_at_chunk5": 0.0
+        },
+        "top10_chunk_ids": [
+          "swg21636093.txt:0005",
+          "swg21618139.txt:0001",
+          "swg21636093.txt:0008",
+          "swg22004607.txt:0002",
+          "swg27048240.txt:0124",
+          "swg27048240.txt:0056",
+          "swg27048240.txt:0145",
+          "swg27048240.txt:0010",
+          "swg27048240.txt:0077",
+          "swg21691034.txt:0003"
+        ],
+        "first_labeled_rank_within10": null
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21419540.txt:0000",
+          "swg21636093.txt:0005",
+          "swg21618139.txt:0001",
+          "swg21636093.txt:0008",
+          "swg22004607.txt:0002",
+          "swg27048240.txt:0124",
+          "swg27048240.txt:0056",
+          "swg27048240.txt:0145",
+          "swg27048240.txt:0010",
+          "swg27048240.txt:0077"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21419540.txt:0000",
+          "swg27023600.txt:0022",
+          "swg21636093.txt:0005",
+          "swg21634612.txt:0001",
+          "swg21656263.txt:0000",
+          "swg21618139.txt:0001",
+          "swg27023600.txt:0025",
+          "swg21449103.txt:0002",
+          "swg21642839.txt:0000",
+          "swg21636093.txt:0000"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.3333333333333333,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21636093.txt:0005",
+          "swg21618139.txt:0001",
+          "swg21419540.txt:0000",
+          "swg27023600.txt:0022",
+          "swg27048240.txt:0056",
+          "swg21618139.txt:0000",
+          "swg21449103.txt:0002",
+          "swg27048240.txt:0133",
+          "swg27048240.txt:0115",
+          "swg27048240.txt:0145"
+        ],
+        "first_labeled_rank_within10": 3
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21419540.txt:0000",
+          "swg21636093.txt:0005",
+          "swg21618139.txt:0001",
+          "swg27023600.txt:0022",
+          "swg27048240.txt:0056",
+          "swg21618139.txt:0000",
+          "swg21449103.txt:0002",
+          "swg27048240.txt:0133",
+          "swg27048240.txt:0115",
+          "swg27048240.txt:0145"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "classification": "Clear reference-evidence retrieval gain over dense",
+      "findings": "The reference Resource Registry document is absent from dense top10 and becomes rank1. Dense top5 concern MQ authentication, Java dumps, an unrelated import issue and MQ installation. The promoted chunk explains that the registry applies to Transformation Extender maps rather than arbitrary broker flow areas, and includes the .mrc execution-group configuration clarification. The improvement is not caused by a partially relevant neighboring chunk being excluded from the exact-span labels.",
+      "limit": "This retrieves pertinent configuration evidence; no deployed IIB flow was executed or fixed. BM25 already ranks the same evidence first, and baseline BM25+dense RRF ranks it third."
+    },
+    {
+      "query_id": "DEV_Q025",
+      "reference_question": "How to import a certificate in ITCAM for Data Power ?\n\nHow can I import a certificate in ITCAM for Data Power?",
+      "reference_answer": "Import the certification file into the agent by doing the following command:\n\nNote : You can use either .cer or .pem. \nMake sure the file is in ASCII not binary. \nWhere the /usr/ITM/JRE is your Java location and <fileName> is your file name.",
+      "reference_document_id": "swg21959588.txt",
+      "mechanical_support_ids": [
+        "swg21959588.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          730,
+          968
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21959588.txt:0001",
+          "swg21959588.txt:0000",
+          "swg21500046.txt:0001",
+          "swg21260155.txt:0004",
+          "swg21500046.txt:0000",
+          "swg24041563.txt:0006",
+          "swg24041563.txt:0021",
+          "swg24041563.txt:0015",
+          "swg24041563.txt:0020",
+          "swg24039150.txt:0029"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21959588.txt:0000",
+          "swg21959588.txt:0001",
+          "swg21500046.txt:0001",
+          "swg21260155.txt:0004",
+          "swg21500046.txt:0000",
+          "swg24041563.txt:0006",
+          "swg24041563.txt:0021",
+          "swg24041563.txt:0015",
+          "swg24041563.txt:0020",
+          "swg24039150.txt:0029"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21959588.txt:0000",
+          "swg21959588.txt:0001",
+          "swg21979016.txt:0000",
+          "swg21260155.txt:0003",
+          "swg21995397.txt:0005",
+          "swg21260155.txt:0004",
+          "swg21500046.txt:0000",
+          "swg21500046.txt:0003",
+          "swg21967756.txt:0001",
+          "swg21260155.txt:0002"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21959588.txt:0000",
+          "swg21959588.txt:0001",
+          "swg21260155.txt:0004",
+          "swg21500046.txt:0000",
+          "swg21979016.txt:0000",
+          "swg24039150.txt:0029",
+          "swg21260155.txt:0003",
+          "swg24039150.txt:0008",
+          "swg21500046.txt:0003",
+          "swg21500046.txt:0001"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21959588.txt:0000",
+          "swg21959588.txt:0001",
+          "swg21260155.txt:0004",
+          "swg21500046.txt:0000",
+          "swg21979016.txt:0000",
+          "swg24039150.txt:0029",
+          "swg21260155.txt:0003",
+          "swg24039150.txt:0008",
+          "swg21500046.txt:0003",
+          "swg21500046.txt:0001"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "classification": "Exact-span rank improvement with a useful baseline false negative",
+      "findings": "The labeled introductory paragraph moves rank2 to rank1. Dense rank1 is the same document's continuation containing the actual keytool import command and truststore path. It is useful answer material for the user's import question, although it omits the reference paragraph's .cer/.pem and ASCII-format notes. Both methods retain both pieces in top2.",
+      "limit": "Do not describe this as a newly solved question or a demonstrated increase in answer quality. The selected reference span omits the complete command, while the mechanically unlabeled dense rank1 chunk contains it."
+    },
+    {
+      "query_id": "DEV_Q221",
+      "reference_question": "App Connect Professional (formerly Cast Iron) Studio not launching\n\nWhen trying to start App Connect Professional (formerly Cast Iron) Studio tool, the application appears but after few seconds it crashes with no error message or warning. ",
+      "reference_answer": "Start the Studio through the command line interface using the following command: \n\n\nCastIronStudio.exe -J-Xmx1024m \n\n\nIn this command, \"1024\" is the new memory size that will be allocated to the Studio instead of the default value of 512. This numeric value is in MB.",
+      "reference_document_id": "swg21452870.txt",
+      "mechanical_support_ids": [
+        "swg21452870.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          206,
+          467
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 0.0,
+          "support_mrr10": 0.0,
+          "document_hit_at_chunk5": 0.0
+        },
+        "top10_chunk_ids": [
+          "swg21631488.txt:0000",
+          "swg21318463.txt:0008",
+          "swg21631488.txt:0001",
+          "swg1PI37248.txt:0004",
+          "swg24042177.txt:0005",
+          "swg21157005.txt:0001",
+          "swg24035040.txt:0004",
+          "swg22009818.txt:0000",
+          "swg21495799.txt:0001",
+          "swg1PI37248.txt:0002"
+        ],
+        "first_labeled_rank_within10": null
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21631488.txt:0000",
+          "swg21452870.txt:0000",
+          "swg21318463.txt:0008",
+          "swg21631488.txt:0001",
+          "swg21960062.txt:0013",
+          "swg21632223.txt:0001",
+          "swg1PI37248.txt:0004",
+          "swg24042177.txt:0005",
+          "swg21157005.txt:0001",
+          "swg24035040.txt:0004"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21631488.txt:0000",
+          "swg21452870.txt:0000",
+          "swg21967312.txt:0000",
+          "swg21593254.txt:0000",
+          "swg27023600.txt:0023",
+          "swg27023600.txt:0022",
+          "swg21991414.txt:0000",
+          "swg21249798.txt:0000",
+          "swg21656263.txt:0000",
+          "swg21631488.txt:0001"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.3333333333333333,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21631488.txt:0000",
+          "swg21631488.txt:0001",
+          "swg21452870.txt:0000",
+          "swg21318463.txt:0008",
+          "swg27023600.txt:0023",
+          "swg24041994.txt:0022",
+          "swg27047895.txt:0005",
+          "swg21967312.txt:0000",
+          "swg21426787.txt:0004",
+          "swg27047895.txt:0007"
+        ],
+        "first_labeled_rank_within10": 3
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21631488.txt:0000",
+          "swg21452870.txt:0000",
+          "swg21631488.txt:0001",
+          "swg21318463.txt:0008",
+          "swg27023600.txt:0023",
+          "swg24041994.txt:0022",
+          "swg21632223.txt:0003",
+          "swg27047895.txt:0005",
+          "swg21632223.txt:0001",
+          "swg21967312.txt:0000"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "classification": "Clear reference-evidence retrieval gain over dense, with diagnostic limits",
+      "findings": "The Cast Iron Studio heap-launch document is absent from dense top10 and becomes rank2. The promoted original chunk contains the complete reference command CastIronStudio.exe -J-Xmx1024m and the explanation of allocating1024MB rather than512MB. Dense top1 is a related Cast Iron fix-pack index, not the supplied launch remedy.",
+      "limit": "The user reports an unexplained startup crash; this retrieval experiment does not establish heap exhaustion as its cause or prove the command fixes that crash. Frame this as recovering the dataset's supplied remedy. BM25 already places the same chunk at rank2 and baseline RRF at rank3."
+    },
+    {
+      "query_id": "DEV_Q140",
+      "reference_question": "Why get SQL1227N when replay db2look output on DB2 V9.7 FP11?\n\nWhy get below SQL1227N when replay db2look output on DB2 V9.7 FP11?\n\n     -----\n     UPDATE SYSSTAT.COLUMNS SET COLCARD=4, NUMNULLS=1, SUB_COUNT=-1, SUB_DELIM_LENGTH=-1, \n     AVGCOLLENCHAR=7, HIGH2KEY='', LOW2KEY='        ', AVGCOLLEN=12 WHERE COLNAME = 'COL1' \n     AND TABNAME = 'TAB1' AND TABSCHEMA = 'DB2INST1'\n     DB21034E  The command was processed as an SQL statement because it was not a\n     valid Command Line Processor command.  During SQL processing it returned:\n     SQL1227N  The catalog statistic \"\" for column \"HIGH2KEY\" is out of range for\n     its target column, has an invalid format, or is inconsistent in relation to\n     some other statistic. Reason Code = \"3\".  SQLSTATE=23521\n     -----",
+      "reference_answer": "It is an known limitation of current DB2 V9.7 and above versions' runstats.",
+      "reference_document_id": "swg21979066.txt",
+      "mechanical_support_ids": [
+        "swg21979066.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          210,
+          285
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21979066.txt:0000",
+          "swg21979066.txt:0001",
+          "swg21979066.txt:0002",
+          "swg24044840.txt:0004",
+          "swg21983739.txt:0000",
+          "swg21983129.txt:0002",
+          "swg24044840.txt:0003",
+          "swg1PI19804.txt:0000",
+          "swg21529563.txt:0000",
+          "swg21663414.txt:0001"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21979066.txt:0001",
+          "swg21979066.txt:0000",
+          "swg21979066.txt:0002",
+          "swg24044840.txt:0004",
+          "swg21983739.txt:0000",
+          "swg21983129.txt:0002",
+          "swg24044840.txt:0003",
+          "swg1PI19804.txt:0000",
+          "swg21529563.txt:0000",
+          "swg21663414.txt:0001"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21979066.txt:0001",
+          "swg21979066.txt:0000",
+          "swg21979066.txt:0002",
+          "swg21438047.txt:0000",
+          "swg21684365.txt:0001",
+          "swg21984463.txt:0000",
+          "swg21438047.txt:0001",
+          "swg24039742.txt:0040",
+          "swg21979667.txt:0001",
+          "swg21688543.txt:0002"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21979066.txt:0000",
+          "swg21979066.txt:0001",
+          "swg21979066.txt:0002",
+          "swg21983739.txt:0000",
+          "swg24039742.txt:0040",
+          "swg24039742.txt:0041",
+          "swg21438047.txt:0000",
+          "swg21684365.txt:0002",
+          "swg24044840.txt:0005",
+          "swg21438047.txt:0001"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21979066.txt:0001",
+          "swg21979066.txt:0000",
+          "swg21979066.txt:0002",
+          "swg21983739.txt:0000",
+          "swg24039742.txt:0040",
+          "swg24039742.txt:0041",
+          "swg21438047.txt:0000",
+          "swg21684365.txt:0002",
+          "swg24044840.txt:0005",
+          "swg21438047.txt:0001"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "classification": "Exact-reference rank regression, not established semantic answer regression",
+      "findings": "The exact reference sentence saying this is a DB2 V9.7-and-later RUNSTATS limitation moves rank1 to rank2. The new rank1 is the next chunk of the same document, reproducing SQL1227N and explicitly saying RUNSTATS writes unexpected HIGH2KEY and LOW2KEY values. Both methods return the same document's three chunks in top3; only the first two swap.",
+      "limit": "The new rank1 supplies a substantive causal explanation, but lacks the explicit V9.7-and-later qualifier present in the reference. Report the metric regression honestly without claiming the answer was lost or that the user necessarily received worse help."
+    },
+    {
+      "query_id": "DEV_Q288",
+      "reference_question": "Is Java 8 supported for BPM?\n\n\n\nI understand that support for Java 6 on WebSphere Application Server is ending April 2018, see: http://www-01.ibm.com/support/docview.wss?uid=swg21999583\n\nNow I can switch to Java 7. But what about Java 8? Does BPM 8.5.6 support Java 8?",
+      "reference_answer": "IBM BPM V8.5.6.0 Java 6 or Java 7*",
+      "reference_document_id": "swg21639640.txt",
+      "mechanical_support_ids": [
+        "swg21639640.txt:0001"
+      ],
+      "reference_answer_spans": [
+        [
+          1671,
+          1705
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21639640.txt:0000",
+          "swg21639640.txt:0001",
+          "swg21639640.txt:0002",
+          "swg21639640.txt:0003",
+          "swg21674407.txt:0017",
+          "swg27045339.txt:0000",
+          "swg27020885.txt:0005",
+          "swg27045339.txt:0001",
+          "swg21263677.txt:0005",
+          "swg21674407.txt:0016"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21639640.txt:0001",
+          "swg21639640.txt:0000",
+          "swg21639640.txt:0002",
+          "swg21639640.txt:0003",
+          "swg21674407.txt:0017",
+          "swg27045339.txt:0000",
+          "swg27020885.txt:0005",
+          "swg27045339.txt:0001",
+          "swg21263677.txt:0005",
+          "swg21674407.txt:0016"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21639640.txt:0002",
+          "swg21639640.txt:0001",
+          "swg21639640.txt:0000",
+          "swg21507587.txt:0003",
+          "swg24039742.txt:0089",
+          "swg22007002.txt:0008",
+          "swg21507587.txt:0002",
+          "swg24041994.txt:0013",
+          "swg27020885.txt:0137",
+          "swg22007002.txt:0018"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.3333333333333333,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21639640.txt:0000",
+          "swg21639640.txt:0002",
+          "swg21639640.txt:0001",
+          "swg27020885.txt:0005",
+          "swg27045339.txt:0000",
+          "swg27020885.txt:0137",
+          "swg21674407.txt:0016",
+          "swg21674407.txt:0011",
+          "swg21263677.txt:0005",
+          "swg22007002.txt:0007"
+        ],
+        "first_labeled_rank_within10": 3
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21639640.txt:0001",
+          "swg21639640.txt:0002",
+          "swg21639640.txt:0000",
+          "swg27020885.txt:0005",
+          "swg27045339.txt:0000",
+          "swg22007002.txt:0016",
+          "swg22007002.txt:0018",
+          "swg22007002.txt:0008",
+          "swg27020885.txt:0137",
+          "swg21674407.txt:0016"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "classification": "Clean promotion of version-specific compatibility evidence",
+      "findings": "The compatibility table moves rank2 to rank1. Dense rank1 discusses Java6 end of service and general Java7/Java8 migration, but does not contain the BPM8.5.6 compatibility row. The promoted chunk explicitly says BPM8.5.6 supports Java6 orJava7 and describes BPM8.6 as the Java8 upgrade target.",
+      "limit": "This is a rank1 improvement, not a new top5 success: both methods already had the table in top2. Treat the source as historical compatibility information."
+    },
+    {
+      "query_id": "DEV_Q141",
+      "reference_question": "Why is OCR is putting multiple lines on one line?\n\nI am running an APT application, and multiple detail lines are getting put on a single line within my .TXT file.  Is there something I can do about this? ",
+      "reference_answer": "Add the following action prior to NormalizeCCO. \n\n * \n * \n\nThe first parameter is the percentage of a line that two words must be offset to be considered as separate lines. If the value is not set, the default is 50. In the example, if two words are vertically offset by more than 35% of the height of the words, then they are considered to be on separate lines. Lower values are more likely to split words into separate lines. Higher values are more likely to merge words into a single line.",
+      "reference_document_id": "swg21701910.txt",
+      "mechanical_support_ids": [
+        "swg21701910.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          1011,
+          1496
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.3333333333333333,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg24043263.txt:0015",
+          "swg21701910.txt:0001",
+          "swg21701910.txt:0000",
+          "swg24043263.txt:0010",
+          "swg24043263.txt:0059",
+          "swg21449103.txt:0003",
+          "swg24043263.txt:0068",
+          "swg21649798.txt:0000",
+          "swg27047895.txt:0007",
+          "swg24043263.txt:0063"
+        ],
+        "first_labeled_rank_within10": 3
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21701910.txt:0000",
+          "swg24043263.txt:0015",
+          "swg21701910.txt:0001",
+          "swg24043263.txt:0010",
+          "swg24043263.txt:0059",
+          "swg21449103.txt:0003",
+          "swg24043263.txt:0068",
+          "swg21649798.txt:0000",
+          "swg27047895.txt:0007",
+          "swg24043263.txt:0063"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21701910.txt:0000",
+          "swg24043263.txt:0059",
+          "swg24043263.txt:0063",
+          "swg24043263.txt:0014",
+          "swg24043263.txt:0015",
+          "swg24043263.txt:0068",
+          "swg21469413.txt:0010",
+          "swg24043263.txt:0064",
+          "swg24043263.txt:0069",
+          "swg21569731.txt:0002"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21701910.txt:0000",
+          "swg24043263.txt:0015",
+          "swg24043263.txt:0059",
+          "swg24043263.txt:0063",
+          "swg24043263.txt:0068",
+          "swg24043263.txt:0014",
+          "swg21701910.txt:0001",
+          "swg24043263.txt:0064",
+          "swg21567862.txt:0001",
+          "swg21469413.txt:0008"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21701910.txt:0000",
+          "swg24043263.txt:0015",
+          "swg24043263.txt:0059",
+          "swg24043263.txt:0063",
+          "swg24043263.txt:0068",
+          "swg24043263.txt:0014",
+          "swg21701910.txt:0001",
+          "swg24043263.txt:0064",
+          "swg21642839.txt:0000",
+          "swg21567862.txt:0001"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "classification": "Useful top-rank improvement with incomplete source extraction",
+      "findings": "The NormalizeCCO explanation moves rank3 to rank1, replacing an unrelated Log File Agent chunk. The baseline already includes a partially relevant NormalizeCCO continuation at rank2. The promoted passage explains why normalization can merge lines and how lower separation thresholds favor splitting.",
+      "limit": "Both source and reference have asterisks where the prerequisite action or image content should be. The returned text therefore does not provide a complete executable remediation. Do not claim the experiment recovered a fully usable fix or newly solved a previously unanswerable top5 case."
+    },
+    {
+      "query_id": "DEV_Q162",
+      "reference_question": "Is there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager?\n\nIs there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager?",
+      "reference_answer": "Please consult the security bulletin Vulnerability in Apache Commons affects IBM WebSphere Application Server (CVE-2015-7450) [http://www-01.ibm.com/support/docview.wss?uid=swg21970575] for vulnerability details and information about fixes.",
+      "reference_document_id": "swg21972146.txt",
+      "mechanical_support_ids": [
+        "swg21972146.txt:0000"
+      ],
+      "reference_answer_spans": [
+        [
+          535,
+          775
+        ]
+      ],
+      "dense": {
+        "metrics": {
+          "support_hit1": 0.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 0.5,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21972146.txt:0002",
+          "swg21972146.txt:0000",
+          "swg21972146.txt:0001",
+          "swg21972146.txt:0004",
+          "swg22002975.txt:0000",
+          "swg22002975.txt:0001",
+          "swg27020885.txt:0042",
+          "swg21972146.txt:0003",
+          "swg27020885.txt:0074",
+          "swg27019359.txt:0022"
+        ],
+        "first_labeled_rank_within10": 2
+      },
+      "support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21972146.txt:0000",
+          "swg21972146.txt:0002",
+          "swg21972146.txt:0001",
+          "swg21972146.txt:0004",
+          "swg22002975.txt:0000",
+          "swg22002975.txt:0001",
+          "swg27020885.txt:0042",
+          "swg21972146.txt:0003",
+          "swg27020885.txt:0074",
+          "swg27019359.txt:0022"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "bm25": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21972146.txt:0000",
+          "swg21972146.txt:0004",
+          "swg21972146.txt:0002",
+          "swg22002975.txt:0000",
+          "swg21972146.txt:0003",
+          "swg21972146.txt:0001",
+          "swg22004767.txt:0000",
+          "swg21700865.txt:0000",
+          "swg22002975.txt:0002",
+          "swg24042656.txt:0003"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21972146.txt:0000",
+          "swg21972146.txt:0002",
+          "swg21972146.txt:0004",
+          "swg21972146.txt:0001",
+          "swg22002975.txt:0000",
+          "swg21972146.txt:0003",
+          "swg22002975.txt:0001",
+          "swg21700865.txt:0000",
+          "swg21965955.txt:0000",
+          "swg22007002.txt:0000"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "rrf_support_linked": {
+        "metrics": {
+          "support_hit1": 1.0,
+          "support_hit5": 1.0,
+          "support_mrr10": 1.0,
+          "document_hit_at_chunk5": 1.0
+        },
+        "top10_chunk_ids": [
+          "swg21972146.txt:0000",
+          "swg21972146.txt:0002",
+          "swg21972146.txt:0004",
+          "swg21972146.txt:0001",
+          "swg22002975.txt:0000",
+          "swg21972146.txt:0003",
+          "swg22002975.txt:0001",
+          "swg21700865.txt:0000",
+          "swg22007002.txt:0000",
+          "swg21965955.txt:0000"
+        ],
+        "first_labeled_rank_within10": 1
+      },
+      "classification": "Exact-reference rank improvement where baseline already has relevant evidence",
+      "findings": "The security-bulletin introduction and Apache Commons vulnerability description move rank2 to rank1. Dense rank1 is another chunk from the same bulletin, whose title already identifies the affected bundled WebSphere vulnerability and whose body includes remediation/version guidance. It does not contain the particular cross-reference sentence used as the sole gold span.",
+      "limit": "The broad yes/no question has relevant evidence at dense rank1 already. The new ordering provides richer vulnerability context but cannot be presented as a demonstrated increase in answering correctness."
+    }
+  ],
+  "additional_unresolved_failure": {
+    "query_id": "DEV_Q187",
+    "reference_question": "Help with Security Bulletin: Multiple Vulnerabilities identified in IBM Java SDK affect WSRR\n\nI need to understand details regarding Security Bulletin: Multiple Vulnerabilities identified in IBM® Java SDK affect WebSphere Service Registry and Repository, in particular CVE-2017-10115. Where can I find this information? ",
+    "reference_answer": "CVEID:CVE-2017-10115 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-10115]\nDESCRIPTION:An unspecified vulnerability related to the Java SE, Java SE Embedded, JRockit JCE component could allow an unauthenticated attacker to obtain sensitive information resulting in a high confidentiality impact using unknown attack vectors.\nCVSS Base Score: 7.5\nCVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/128876 [https://exchange.xforce.ibmcloud.com/vulnerabilities/128876]for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+    "reference_document_id": "swg22007002.txt",
+    "mechanical_support_ids": [
+      "swg22007002.txt:0002"
+    ],
+    "reference_answer_spans": [
+      [
+        2219,
+        2837
+      ]
+    ],
+    "dense": {
+      "metrics": {
+        "support_hit1": 0.0,
+        "support_hit5": 0.0,
+        "support_mrr10": 0.0,
+        "document_hit_at_chunk5": 1.0
+      },
+      "top10_chunk_ids": [
+        "swg21971058.txt:0000",
+        "swg22013955.txt:0000",
+        "swg21971058.txt:0003",
+        "swg22013955.txt:0004",
+        "swg22007002.txt:0000",
+        "swg22013955.txt:0003",
+        "swg21965955.txt:0000",
+        "swg22007002.txt:0019",
+        "swg21975747.txt:0000",
+        "swg22010090.txt:0000"
+      ],
+      "first_labeled_rank_within10": null
+    },
+    "support_linked": {
+      "metrics": {
+        "support_hit1": 0.0,
+        "support_hit5": 0.0,
+        "support_mrr10": 0.0,
+        "document_hit_at_chunk5": 1.0
+      },
+      "top10_chunk_ids": [
+        "swg21971058.txt:0000",
+        "swg22013955.txt:0000",
+        "swg21971058.txt:0003",
+        "swg22013955.txt:0004",
+        "swg22007002.txt:0000",
+        "swg22013955.txt:0003",
+        "swg21965955.txt:0000",
+        "swg21975747.txt:0000",
+        "swg22010090.txt:0000",
+        "swg22007002.txt:0020"
+      ],
+      "first_labeled_rank_within10": null
+    },
+    "bm25": {
+      "metrics": {
+        "support_hit1": 0.0,
+        "support_hit5": 0.0,
+        "support_mrr10": 0.0,
+        "document_hit_at_chunk5": 0.0
+      },
+      "top10_chunk_ids": [
+        "swg22013955.txt:0000",
+        "swg21971058.txt:0000",
+        "swg21971058.txt:0003",
+        "swg22013955.txt:0003",
+        "swg22010090.txt:0000",
+        "swg22013955.txt:0005",
+        "swg22013955.txt:0004",
+        "swg22008382.txt:0000",
+        "swg21971058.txt:0002",
+        "swg22005345.txt:0000"
+      ],
+      "first_labeled_rank_within10": null
+    },
+    "rrf": {
+      "metrics": {
+        "support_hit1": 0.0,
+        "support_hit5": 0.0,
+        "support_mrr10": 0.0,
+        "document_hit_at_chunk5": 0.0
+      },
+      "top10_chunk_ids": [
+        "swg21971058.txt:0000",
+        "swg22013955.txt:0000",
+        "swg21971058.txt:0003",
+        "swg22013955.txt:0003",
+        "swg22013955.txt:0004",
+        "swg22010090.txt:0000",
+        "swg22007002.txt:0000",
+        "swg21971058.txt:0002",
+        "swg21965955.txt:0000",
+        "swg22005345.txt:0000"
+      ],
+      "first_labeled_rank_within10": null
+    },
+    "rrf_support_linked": {
+      "metrics": {
+        "support_hit1": 0.0,
+        "support_hit5": 0.0,
+        "support_mrr10": 0.0,
+        "document_hit_at_chunk5": 0.0
+      },
+      "top10_chunk_ids": [
+        "swg21971058.txt:0000",
+        "swg22013955.txt:0000",
+        "swg21971058.txt:0003",
+        "swg22013955.txt:0003",
+        "swg22013955.txt:0004",
+        "swg22010090.txt:0000",
+        "swg22007002.txt:0000",
+        "swg21971058.txt:0002",
+        "swg22005345.txt:0000",
+        "swg21965955.txt:0000"
+      ],
+      "first_labeled_rank_within10": null
+    },
+    "classification": "Unresolved detailed-evidence retrieval failure",
+    "findings": "The query specifically asks about CVE-2017-10115. Both dense and support-linked put a2015 WSRR bulletin first and a2018 WSRR bulletin second. The reference document's broad July2017 summary appears at rank5, but its chunk0002 containing the requested CVE details remains outside top10. Thus document-level success coexists with failure to surface the detailed reference evidence.",
+    "augmentation_coverage": "No generated question view cites swg22007002.txt:0002. The long source document received the permitted12views, focused on scope and remediation. This illustrates a gap in bounded source-only augmentation coverage; it is not a regression caused by changing an already retrieved answer.",
+    "limit": "The reference document is about the bundled WebSphere Java SDK, whereas the question names WSRR. Report the exact CVE evidence miss, not a validated WSRR remediation result. The primary failure is preserved unchanged after inspection."
+  },
+  "other_additionally_inspected_ids": [
+    "DEV_Q000",
+    "DEV_Q067",
+    "DEV_Q258"
+  ],
+  "conclusions": {
+    "primary_result": "25/36 to27/36 complete-reference-span Hit@5: two real reference-evidence gains over dense, zero metric losses at5. Bootstrap interval includes zero; small selected cohort, not a robust universal performance claim.",
+    "lexical_baseline": "BM25 already retrieves both top5-gain cases at ranks1 and2. Those examples establish dense improvement, not unique superiority over lexical or hybrid retrieval.",
+    "rank1_result": "The five rank1 gains and one rank1 loss are literal-span outcomes. DEV_Q025 and DEV_Q162 have useful unlabeled dense rank1 evidence. DEV_Q140 has useful unlabeled support-linked rank1 evidence. Therefore15/36 to19/36 must not be described as answer accuracy.",
+    "label_quality": "Whole-reference-span containment is mechanically reproducible but is neither exhaustive relevance annotation nor semantic entailment. Partial evidence and alternative answer passages become false negatives. Five test queries have no single chunk containing the entire reference span and are forced misses under this frozen endpoint.",
+    "best_positive_example": "DEV_Q123: source Resource Registry evidence absent from dense top10 becomes rank1; explicitly show BM25 already found it.",
+    "best_clean_within_document_example": "DEV_Q288: precise BPM version compatibility row promoted rank2 to1 instead of general runtime lifecycle discussion.",
+    "best_failure_example": "DEV_Q187: specific CVE detail still missed even though the right document summary is rank5 and older/different bulletins dominate. No question view covers that specific support chunk.",
+    "metric_regression_example": "DEV_Q140: exact gold sentence rank1 to2, while another semantically useful same-document explanation becomes rank1. Present as ranking/label limitation, not proven answer harm."
+  },
+  "all_test_containment_labels_recomputed_match": true,
+  "mutated_labels_bank_or_settings": false
+}

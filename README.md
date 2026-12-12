@@ -2,17 +2,32 @@
 
 **Give a document the questions that lead back to its evidence.**
 
-QueryTessera is a small research toolkit for **query-aware retrieval**. The technique generates additional views of a document in the language of likely information needs, then uses those views to change how source chunks compete in vector search. This repository includes the numerical methods, a generation prompt and a fictional offline demo; connect your own generator and embedding provider for real documents.
+QueryTessera is a small research toolkit for **query-aware retrieval**. Source-grounded questions provide additional views of a passage in the language of likely information needs, then change how source chunks compete in vector search. It returns original source evidence. The repository includes the numerical methods, a **runnable public notebook with real embeddings**, a generation prompt and a fictional offline demo.
 
-**[Try the offline demo](#run-the-reference-implementation) · [Architecture](https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md) · [Results and limits](https://github.com/Rahuljangs/querytessera/blob/main/docs/results.md) · [Download the research package](https://github.com/Rahuljangs/querytessera/releases/tag/v0.2.0)**
+**[Open the public notebook](https://colab.research.google.com/github/Rahuljangs/querytessera/blob/main/examples/techqa/querytessera_public_demo.ipynb) · [View its saved outputs](https://github.com/Rahuljangs/querytessera/blob/main/examples/techqa/querytessera_public_demo.ipynb) · [Architecture](https://github.com/Rahuljangs/querytessera/blob/main/docs/architecture.md) · [Results and limits](https://github.com/Rahuljangs/querytessera/blob/main/docs/results.md)**
 
 Install with `pip install querytessera`. MIT licensed, provider-neutral, and usable offline with your own vectors. The included demo needs no API key or paid service.
 
-The key distinction is **ownership versus support**: a question belongs to a document, but only particular chunks may answer it. Keeping that distinction made a measurable difference in our private sales presentation PDF experiments.
+The key distinction is **ownership versus support**: a question belongs to a document, but only particular chunks may answer it. Generated views change the vector representation; the retrieved evidence remains the original passage.
+
+## Try a public case study without an API key
+
+The [TechQA notebook](https://github.com/Rahuljangs/querytessera/blob/main/examples/techqa/querytessera_public_demo.ipynb) replays **real BGE-small embeddings**, 2,939 candidate chunks and 221 source-linked question views. On 36 held-out questions targeting augmented documents:
+
+- Complete reference-answer span in the top five: dense **25/36**, QueryTessera **27/36**.
+- At rank one: **15/36 → 19/36**, with five gains and one loss under the span metric.
+- BM25 and the conventional dense/BM25 hybrid also score **27/36** at five; QueryTessera/BM25 scores **28/36**.
+- Twelve untouched witnesses remain **11/12** for dense and QueryTessera.
+
+![Frozen public TechQA scorecard, including lexical and hybrid baselines.](https://raw.githubusercontent.com/Rahuljangs/querytessera/main/assets/techqa-scorecard.svg)
+
+This is **targeted augmentation of 48/496 documents**, not a full-corpus benchmark or answer-accuracy claim. The primary gain's 95% bootstrap interval is **0 to 13.9 percentage points**, including zero. Five test answers cross chunk boundaries and stay in the denominator. Some rank-one differences reflect incomplete span labels rather than a semantic answer improvement or regression.
+
+The notebook recomputes every ranking, shows successful and failed cases, and optionally regenerates the embeddings locally. Its cached path needs no provider credentials. [Protocol, reproduction and audits →](https://github.com/Rahuljangs/querytessera/tree/main/examples/techqa)
+
+## Historical private experiments
 
 <img src="https://raw.githubusercontent.com/Rahuljangs/querytessera/main/assets/retrieval-results.svg" alt="On 400 fresh synthetic queries, top-six cited-support hits were 147 for flat cosine, 351 for document averaging, 361 for support-linked averaging, and 349 for a separate question channel. These are private retrieval observations, not human answer-accuracy scores." width="1100">
-
-## What worked
 
 | Controlled comparison | Flat cosine | QueryTessera variant | What was measured |
 | --- | ---: | ---: | --- |
@@ -74,6 +89,8 @@ to embed source text and query views in one call. The function accepts a list of
 strings and must return one vector per string in the same order. Embed live
 queries with the same model. Query generation and factual support validation
 remain your responsibility; the index always returns original evidence.
+For models with different query and document instructions, encode those inputs
+separately and pass their arrays to the constructor, as the public notebook does.
 
 This exact, in-memory index suits experiments and small corpora. For larger
 indexes, use the numerical transformations below with your own vector database.

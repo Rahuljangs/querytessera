@@ -17,6 +17,9 @@ SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cac
 # Add new files deliberately after reviewing their contents. A directory name
 # such as "results" is not sufficient to classify arbitrary JSON as public.
 APPROVED_FILES = {
+    "examples/techqa/README.md", "examples/techqa/querytessera_public_demo.ipynb",
+    "examples/techqa/case-audit.json", "examples/techqa/independent-results-verification.json",
+    "examples/techqa/notebook-execution.json", "assets/techqa-scorecard.svg", "assets/techqa-paired.svg",
     "examples/techqa/APACHE-2.0.txt", "examples/techqa/ATTRIBUTION.txt",
     "examples/techqa/PROTOCOL.md", "examples/techqa/prepare_sources.py",
     "examples/techqa/prepare.py", "examples/techqa/embed.py", "examples/techqa/evaluate.py",

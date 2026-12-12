@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "seconds": 16.2594635830028,
+  "code_cells": 10,
+  "errors": [],
+  "fresh_environment": true,
+  "empty_artifact_cache": true,
+  "dataset_downloaded_from_pinned_public_source": true,
+  "helper_files_downloaded_from_pinned_GitHub_commit": "9e268fb7261829b5141624ba8d36b6607866b725",
+  "python": "3.12.14",
+  "paid_API_calls": 0
+}
