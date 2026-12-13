@@ -110,8 +110,8 @@
     },
     {
       "path": "examples/source_echo/README.md",
-      "bytes": 4976,
-      "sha256": "98b3daeec95192e7f6799e6486dcfa87bdaf846844de705520fd9b3bb2638402"
+      "bytes": 7193,
+      "sha256": "6eff4ade2f09175f275f89cba15ce51bc511cf5e13809c9cc298346348dd49dc"
     },
     {
       "path": "examples/source_echo/audit.py",
@@ -142,6 +142,11 @@
       "path": "examples/source_echo/independent-uncertainty-verification.json",
       "bytes": 609,
       "sha256": "af6aace3526e2c1fdd9606155d898e1f7b3aa06e0e4dd143e14a23d5cbcf88b1"
+    },
+    {
+      "path": "examples/source_echo/notebook-execution.json",
+      "bytes": 873,
+      "sha256": "e56d0f908f4f8cb5235116fd269eb7624255b78471d0ebd5d177d223a6588f37"
     },
     {
       "path": "examples/source_echo/per-probe-results.json.gz",
@@ -194,14 +199,19 @@
       "sha256": "75602e78b15d4d67d17ad1b34ae968d3edf7d0fa5260f6fdcf129f9b0a4ebc2e"
     },
     {
+      "path": "examples/source_echo/source_echo_audit.ipynb",
+      "bytes": 27630,
+      "sha256": "2319140fa833a24bc3e1804a559de58c5b8e6cd2d2c861a06d36bd89261db1d8"
+    },
+    {
       "path": "examples/source_echo/test_audit.py",
       "bytes": 2186,
       "sha256": "9958c95fd113d7ac72759a241ea803ac022ffe8b2014df95f6e92c411f572874"
     },
     {
       "path": "examples/source_echo/test_release_boundary.py",
-      "bytes": 3865,
-      "sha256": "cfd036f21b01140068043e3a9e1ca51d67879ddba5d604f7f3e818d1d9ec9be9"
+      "bytes": 4304,
+      "sha256": "3734ad6127fb485d7cc6a967bf123792d1c4dc44aeb9d2ca03cbad3bc73cef89"
     },
     {
       "path": "examples/source_echo/title-prefix-label-sensitivity.json",
@@ -360,8 +370,8 @@
     },
     {
       "path": "scripts/package_release.py",
-      "bytes": 13810,
-      "sha256": "3f0581f6244f9d1224462ce7cc2feaaef4b31da18a505a4ccda01330ee8646d7"
+      "bytes": 14566,
+      "sha256": "8ce0a7ab13f537632f68696e841f537271960da42a7ada5bd84358bef4444679"
     },
     {
       "path": "scripts/plot_results.py",

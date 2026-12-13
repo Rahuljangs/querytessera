@@ -34,6 +34,11 @@ class ReleaseBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "entries"):
             release.validate_numeric_archive(output.getvalue(), self.spec)
 
+    def test_reviewed_archive_fingerprint_cannot_drift(self):
+        data = numeric_archive(probes=np.eye(2, dtype=np.float32))
+        with self.assertRaisesRegex(ValueError, "reviewed bytes"):
+            release.validate_numeric_archive(data, {**self.spec, "sha256": "0" * 64})
+
     def test_wrong_dtype_shape_and_nonfinite_are_rejected(self):
         for values in [np.eye(2, dtype=np.float64), np.ones((1, 2), dtype=np.float32),
                        np.array([[1, 0], [np.nan, 1]], dtype=np.float32),
@@ -60,14 +65,16 @@ class ReleaseBoundaryTests(unittest.TestCase):
                     "key_order_by_kind": {}, "probes": [{} for _ in range(20550)]}
         snapshot["probes"][0]["unexpected_note"] = sentinel
         data = gzip.compress(json.dumps(snapshot).encode())
-        content = release.decode_compressed_json(data, release.COMPRESSED_JSON["examples/source_echo/probe-snapshot.json.gz"])
+        spec = {key: value for key, value in release.COMPRESSED_JSON["examples/source_echo/probe-snapshot.json.gz"].items() if key != "sha256"}
+        content = release.decode_compressed_json(data, spec)
         self.assertIn("credential-assignment", release.scan_text("examples/source_echo/probe-snapshot.json.gz", content))
 
     def test_source_text_and_nonfinite_json_are_rejected(self):
         snapshot = {"reconstructed_probes_sha256": "0" * 64,
                     "key_order_by_kind": {}, "probes": [{"text": "unreviewed"} for _ in range(20550)]}
+        spec = {key: value for key, value in release.COMPRESSED_JSON["examples/source_echo/probe-snapshot.json.gz"].items() if key != "sha256"}
         with self.assertRaisesRegex(ValueError, "snapshot schema"):
-            release.decode_compressed_json(gzip.compress(json.dumps(snapshot).encode()), release.COMPRESSED_JSON["examples/source_echo/probe-snapshot.json.gz"])
+            release.decode_compressed_json(gzip.compress(json.dumps(snapshot).encode()), spec)
         with self.assertRaises(ValueError):
             release.decode_compressed_json(gzip.compress(b"NaN"), {"max_bytes": 100, "max_decoded_bytes": 100, "kind": "probe_results"})
 

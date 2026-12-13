@@ -16,6 +16,9 @@ probes, and 2,939 whole-chunk query-role controls. The primary endpoint is
 same-document literal-content Hit@5 for the 64-token probe recipe. Short bodies
 use all available tokens, and coincident windows are deduplicated. Three positions
 per eligible chunk reveal whether different parts of a chunk remain retrievable.
+These are embedding-model tokens, not words or semantic sections; windows can
+include code, footers and incomplete words. The prepended title is excluded from
+excerpt labels, even though it remains part of the indexed representation.
 
 The candidate index and alpha 0.25 were frozen in the earlier TechQA study.
 **These excerpts never generate or tune the candidate vectors.** All methods
@@ -23,11 +26,29 @@ search the same candidates: dense cosine, support-linked QueryTessera,
 document-wide averaging and BM25. Literal overlap is intentional; a strong lexical
 result is expected and does not establish natural-question performance.
 
+## What the primary audit found
+
+- Same-document content in the top five: dense **6,343/8,794**, support-linked
+  QueryTessera **6,339/8,794**. There were **23 gains and 27 losses**; the
+  document-cluster 95% interval for the difference includes zero.
+- On the **421 probes from actually updated chunks**, hits rose **292 → 302**
+  (18 gains, eight losses). That subgroup interval also includes zero.
+- On **8,002 probes from unaugmented documents**, hits fell **5,830 → 5,816**
+  (four gains, 18 losses). Their vectors stayed unchanged, but competitors moved.
+- BM25 found **8,335/8,794** passages under the same primary label. Literal text
+  recovery favors lexical matching.
+
+The question study improved on its targeted question cohort; this separate
+source audit exposes a different tradeoff. Do not describe it as an overall
+source-recovery improvement. See [all results](results.json), the
+[independent ranking checks](independent-audit-verification.json), and
+[independently checked headline intervals](independent-uncertainty-verification.json).
+
 ## Read the labels separately
 
 - **Strict parent:** the originally sampled chunk ID.
-- **Same-document content:** a chunk in the source document containing the excerpt.
-- **Any-document content:** a chunk anywhere containing the identical excerpt.
+- **Same-document content:** an original chunk body in the source document containing the excerpt.
+- **Any-document content:** an original chunk body anywhere containing the identical excerpt.
 - **Owner document:** any chunk from the expected document, even without the excerpt.
 
 Exact text in another document need not share the same authority or applicability.
@@ -58,6 +79,20 @@ The last command checks a deterministic sample covering each probe recipe and
 cohort against the recorded per-probe metrics. It is an integrity check rather
 than a full benchmark rerun. Add `--all` to recompute all 20,550 probes and all
 summary values. On Windows, replace the `/tmp` path with a writable local path.
+
+To regenerate vectors and rankings, first install
+`examples/techqa/requirements-regenerate.txt` and reconstruct the TechQA data.
+Then, from `examples/source_echo`, use a new output folder:
+
+```bash
+python ../techqa/replay.py --output ../techqa/data.json
+python audit.py --phase prepare --data ../techqa/data.json --embeddings ../techqa/embeddings.npz --upstream-freeze ../techqa/freeze.json --output regenerated
+python audit.py --phase embed --data ../techqa/data.json --embeddings ../techqa/embeddings.npz --upstream-freeze ../techqa/freeze.json --output regenerated
+python audit.py --phase evaluate --data ../techqa/data.json --embeddings ../techqa/embeddings.npz --upstream-freeze ../techqa/freeze.json --output regenerated
+```
+
+The freeze checks refuse changed inputs. Backend/library differences can change
+newly encoded floats; replaying the cached vectors reproduces the recorded run.
 
 ## Public artifacts and boundaries
 

@@ -25,6 +25,7 @@ APPROVED_FILES = {
     "examples/source_echo/independent-audit-verification.json",
     "examples/source_echo/independent-uncertainty-verification.json",
     "examples/source_echo/title-prefix-label-sensitivity.json",
+    "examples/source_echo/source_echo_audit.ipynb", "examples/source_echo/notebook-execution.json",
     "examples/source_echo/audit.py", "examples/source_echo/replay.py",
     "examples/source_echo/test_audit.py", "examples/source_echo/verify_replay.py",
     "examples/source_echo/test_release_boundary.py",
@@ -65,10 +66,12 @@ APPROVED_FILES = {
 NUMERIC_ARCHIVES = {
     "examples/techqa/embeddings.npz": {
         "max_bytes": 8_000_000,
+        "sha256": "93d6a45859210285e2148743ffbe05d04596ec564becffedd614cdb7887e35a7",
         "shapes": {"chunks": (2939, 384), "views": (221, 384), "queries": (60, 384)},
     },
     "examples/source_echo/probe-embeddings.npz": {
         "max_bytes": 32_000_000,
+        "sha256": "d0e7360a6d35512affd6274e371648455461955c70e161c06c2e729f897493ab",
         "shapes": {"probes": (20550, 384)},
     },
 }
@@ -77,9 +80,11 @@ NUMERIC_ARCHIVES = {
 COMPRESSED_JSON = {
     "examples/source_echo/probe-snapshot.json.gz": {
         "max_bytes": 1_000_000, "max_decoded_bytes": 16_000_000, "kind": "probe_snapshot",
+        "sha256": "383806b19bb4e08d78b35fcba707f27bbf3a76930b5666f771a7b103519f08cf",
     },
     "examples/source_echo/per-probe-results.json.gz": {
         "max_bytes": 4_000_000, "max_decoded_bytes": 100_000_000, "kind": "probe_results",
+        "sha256": "02c25a8bb37d50f6774e484b315a6a0c01f706e46ff3f2565f1e399768343b98",
     },
 }
 # A literal example account in the SHA-pinned public IBM/NVIDIA source, not a
@@ -103,6 +108,8 @@ def validate_numeric_archive(data, spec):
     import numpy as np
     if len(data) > spec["max_bytes"]:
         raise ValueError("numeric archive size limit exceeded")
+    if "sha256" in spec and hashlib.sha256(data).hexdigest() != spec["sha256"]:
+        raise ValueError("numeric archive differs from its reviewed bytes")
     shapes = spec["shapes"]
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()
@@ -123,6 +130,8 @@ def validate_numeric_archive(data, spec):
 def decode_compressed_json(data, spec):
     if len(data) > spec["max_bytes"]:
         raise ValueError("compressed JSON size limit exceeded")
+    if "sha256" in spec and hashlib.sha256(data).hexdigest() != spec["sha256"]:
+        raise ValueError("compressed JSON differs from its reviewed bytes")
     with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
         decoded = stream.read(spec["max_decoded_bytes"] + 1)
     if len(decoded) > spec["max_decoded_bytes"]:

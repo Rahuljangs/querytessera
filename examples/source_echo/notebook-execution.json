@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "code_cells": 7,
+  "elapsed_seconds": 118.22442133299774,
+  "python_version": "3.12.14",
+  "source_echo_helper_commit": "f744933d3727e0c21323cf30d02afd650f17d224",
+  "techqa_helper_commit": "176c9690d70809acbacf1ce47232ff6d146d4d31",
+  "cache": "started empty; every helper/artifact fetched over HTTPS from pinned public GitHub commit or upstream pinned Hugging Face dataset",
+  "checks": "SHA-256 source and probe reconstruction, source/probe vectors, helper code, dependency versions, and installed QueryTessera source files; 8,794 primary probes against 2,939 candidates under four methods; 2,947 summary values including paired bootstrap intervals.",
+  "scope": "All notebook cells executed locally with real cached embeddings. Not a Colab execution.",
+  "notebook_sha256": "2319140fa833a24bc3e1804a559de58c5b8e6cd2d2c861a06d36bd89261db1d8"
+}
