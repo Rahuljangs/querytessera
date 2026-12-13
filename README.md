@@ -25,6 +25,18 @@ This is **targeted augmentation of 48/496 documents**, not a full-corpus benchma
 
 The notebook recomputes every ranking, shows successful and failed cases, and optionally regenerates the embeddings locally. Its cached path needs no provider credentials. [Protocol, reproduction and audits →](https://github.com/Rahuljangs/querytessera/tree/main/examples/techqa)
 
+## Can your index find its own evidence?
+
+[Source Echo Audit](https://github.com/Rahuljangs/querytessera/tree/main/examples/source_echo)
+adds a complementary diagnostic: query literal excerpts from every source chunk
+and inspect whether the original or an overlapping chunk comes back. Its
+[public notebook](https://github.com/Rahuljangs/querytessera/blob/main/examples/source_echo/source_echo_audit.ipynb)
+replays real embeddings for 8,794 primary probes against all 2,939 candidates,
+with dense, support-linked, document-wide and BM25 comparisons. It reports
+changed and untouched evidence separately, alongside ranks and competing-source
+margins. Source recoverability is deliberately distinct from human-question or
+answer accuracy. [Read the evaluation ladder →](https://github.com/Rahuljangs/querytessera/blob/main/docs/evaluation.md)
+
 ## Historical private experiments
 
 <img src="https://raw.githubusercontent.com/Rahuljangs/querytessera/main/assets/retrieval-results.svg" alt="On 400 fresh synthetic queries, top-six cited-support hits were 147 for flat cosine, 351 for document averaging, 361 for support-linked averaging, and 349 for a separate question channel. These are private retrieval observations, not human answer-accuracy scores." width="1100">

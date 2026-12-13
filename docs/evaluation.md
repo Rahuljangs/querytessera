@@ -23,6 +23,28 @@ Do not combine these into one unexplained “accuracy” number. A document can 
 
 The private tests used several of these layers. They are different experiments, not interchangeable replications. The public results are an important transfer check.
 
+## Source Echo Audit: source recoverability
+
+The [public Source Echo notebook](../examples/source_echo/source_echo_audit.ipynb)
+implements the source-excerpt layer against all 2,939 public TechQA chunks. It
+uses deterministic 24- and 64-token windows from the start, middle and end of
+each chunk, plus whole-chunk controls. Its primary endpoint accepts a chunk in
+the original document containing the entire selected excerpt. Strict chunk ID,
+identical text anywhere, and source-document identity are reported separately.
+
+Keep the index fixed before creating these probes. Do not average the probe
+vectors into the candidate vectors and call their subsequent recovery a test.
+This implementation reuses the existing question bank and alpha 0.25 without
+excerpt-based tuning. All candidates remain in the competition, and BM25 is
+included because literal source words favor lexical matching.
+
+The diagnostic measures the combined corpus, chunking, encoder and retrieval
+configuration. It can expose competition and ambiguous overlap; it cannot by
+itself establish database quality, factual correctness or real-question accuracy.
+Stored vectors queried against themselves form a mathematical identity control,
+not an independent semantic test. Read the [frozen protocol](../examples/source_echo/PROTOCOL.md)
+for coverage, deterministic ties, document-cluster intervals and limits.
+
 ## Freeze before scoring
 
 - Snapshot the corpus, chunk boundaries, source revisions, embedding model and task settings.

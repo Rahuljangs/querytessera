@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "intervals": {
+    "excerpt_64/all": {
+      "documents": 496,
+      "probes": 8794,
+      "delta_fraction_95_percentile": [
+        -0.0021305783233648108,
+        0.0012402971566342767
+      ]
+    },
+    "excerpt_64/updated_chunk": {
+      "documents": 48,
+      "probes": 421,
+      "delta_fraction_95_percentile": [
+        0.0,
+        0.0430622009569378
+      ]
+    },
+    "excerpt_64/unaugmented_document": {
+      "documents": 448,
+      "probes": 8002,
+      "delta_fraction_95_percentile": [
+        -0.0029567743461509925,
+        -0.0006827612910507432
+      ]
+    }
+  }
+}

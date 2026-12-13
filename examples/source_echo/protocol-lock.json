@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-13T07:23:35.935547+00:00",
+  "settings": {
+    "name": "Source Echo Audit",
+    "scope": "Diagnostic literal-source retrievability; not downstream QA or human-question accuracy.",
+    "excerpt_token_lengths": [
+      24,
+      64
+    ],
+    "positions": [
+      "start",
+      "middle",
+      "end"
+    ],
+    "short_chunk_policy": "Use its entire body when shorter; deduplicate identical character spans within each length and chunk.",
+    "title_policy": "Remove the prepended title line; retain title text if it occurs naturally in the source body.",
+    "query_role": "Frozen BGE retrieval query prefix; no instruction added to stored source vectors.",
+    "target_policy": "All frozen source chunks; no filtering by retrieval results or augmented status.",
+    "ranking": "Exact flat cosine over all frozen chunks; score descending then string chunk ID ascending.",
+    "alpha": 0.25,
+    "arms": [
+      "dense",
+      "support_linked",
+      "document_wide",
+      "bm25"
+    ],
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "tokenizer": "Unicode lowercase regex \\w+; no stemming/stopword removal"
+    },
+    "alpha_policy": "Reuse the previous human-question development choice; no excerpt-based tuning.",
+    "bootstrap_seed": 20261214,
+    "bootstrap_draws": 2000,
+    "bootstrap_unit": "source document; resample document clusters",
+    "primary_endpoint": "64-token literal-containment-in-source-document Hit@5",
+    "controls": [
+      "full_chunk_query_role_reencoding",
+      "stored_vector_identity_control"
+    ],
+    "warnings": [
+      "Copied source words deliberately overlap the indexed source: this is a known-item diagnostic, not held-out generalization.",
+      "A literal cross-document duplicate can make a strict owner miss ambiguous; exact-content equivalence is also reported.",
+      "Cosine levels are not calibrated confidence. Rank, margins, and source coverage must be read together.",
+      "Small context corpus: this experiment does not benchmark ANN or million-document scalability."
+    ]
+  },
+  "inputs": {
+    "data_sha256": "b1b41aebaafe69d2845649aa657d50e3d145868b877efa05c359a357e344278f",
+    "embeddings_sha256": "93d6a45859210285e2148743ffbe05d04596ec564becffedd614cdb7887e35a7",
+    "upstream_freeze_sha256": "4d30c60abaeba054f3ecee949a7913a8f522926a3d28856df52a31ccb0cf43d2",
+    "audit_code_sha256": "7a78c0a2dc0a8f90cf609ae79e58bd1c4bcb8380cd91d6594c6d45c05e316463"
+  },
+  "probes_sha256": "948b167b01020c71a13285d23082a7c676bdfdf95689fcc61935b73d5e2d2beb",
+  "counts": {
+    "excerpt_24": 8817,
+    "excerpt_64": 8794,
+    "full_chunk_query_role": 2939
+  }
+}

@@ -5,7 +5,9 @@ Run from any directory: python scripts/package_release.py --output /tmp/release.
 """
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -17,6 +19,20 @@ SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cac
 # Add new files deliberately after reviewing their contents. A directory name
 # such as "results" is not sufficient to classify arbitrary JSON as public.
 APPROVED_FILES = {
+    "examples/source_echo/README.md", "examples/source_echo/PROTOCOL.md",
+    "examples/source_echo/requirements.txt", "examples/source_echo/case-audit.json",
+    "examples/source_echo/historical-aggregates.json",
+    "examples/source_echo/independent-audit-verification.json",
+    "examples/source_echo/independent-uncertainty-verification.json",
+    "examples/source_echo/title-prefix-label-sensitivity.json",
+    "examples/source_echo/audit.py", "examples/source_echo/replay.py",
+    "examples/source_echo/test_audit.py", "examples/source_echo/verify_replay.py",
+    "examples/source_echo/test_release_boundary.py",
+    "examples/source_echo/protocol-lock.json", "examples/source_echo/pre-score-protocol-lock-v1.json",
+    "examples/source_echo/pre-score-amendments.json", "examples/source_echo/embedding-provenance.json",
+    "examples/source_echo/probe-snapshot.json.gz", "examples/source_echo/probe-embeddings.npz",
+    "examples/source_echo/results.json", "examples/source_echo/per-probe-results.json.gz",
+    "examples/source_echo/public-artifact-manifest.json",
     "examples/techqa/README.md", "examples/techqa/querytessera_public_demo.ipynb",
     "examples/techqa/case-audit.json", "examples/techqa/independent-results-verification.json",
     "examples/techqa/notebook-execution.json", "assets/techqa-scorecard.svg", "assets/techqa-paired.svg",
@@ -44,9 +60,28 @@ APPROVED_FILES = {
     "tests/test_ranking.py", "tests/test_support_links.py",
     "tests/test_vectors.py", "assets/retrieval-results.svg",
 }
-# This one reviewed binary contains only numeric public-document embeddings.
-# Keep the rest of the release text-only; arbitrary binary additions still fail.
-NUMERIC_ARCHIVES = {"examples/techqa/embeddings.npz": 8_000_000}
+# These reviewed archives contain only numeric public-document embeddings.
+# Entries, decompressed sizes, shapes and dtypes are explicit per artifact.
+NUMERIC_ARCHIVES = {
+    "examples/techqa/embeddings.npz": {
+        "max_bytes": 8_000_000,
+        "shapes": {"chunks": (2939, 384), "views": (221, 384), "queries": (60, 384)},
+    },
+    "examples/source_echo/probe-embeddings.npz": {
+        "max_bytes": 32_000_000,
+        "shapes": {"probes": (20550, 384)},
+    },
+}
+# Only these two reviewed JSON archives may exceed the text-only byte budget.
+# Decompressed UTF-8 is parsed and scanned with the same rules as ordinary text.
+COMPRESSED_JSON = {
+    "examples/source_echo/probe-snapshot.json.gz": {
+        "max_bytes": 1_000_000, "max_decoded_bytes": 16_000_000, "kind": "probe_snapshot",
+    },
+    "examples/source_echo/per-probe-results.json.gz": {
+        "max_bytes": 4_000_000, "max_decoded_bytes": 100_000_000, "kind": "probe_results",
+    },
+}
 # A literal example account in the SHA-pinned public IBM/NVIDIA source, not a
 # local user path. Preserve exact support quotes; permit only this one match.
 PUBLIC_SOURCE_MATCHES = {
@@ -61,6 +96,83 @@ PATTERNS = {
     "database-connection": re.compile(r"(?:postgres(?:ql)?|mongodb(?:\+srv)?)://[^\s]+", re.I),
     "email-address": re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I),
 }
+
+
+def validate_numeric_archive(data, spec):
+    """Validate the same bytes that will be packaged; reject extra ZIP entries."""
+    import numpy as np
+    if len(data) > spec["max_bytes"]:
+        raise ValueError("numeric archive size limit exceeded")
+    shapes = spec["shapes"]
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        entries = archive.infolist()
+        if sorted(entry.filename for entry in entries) != sorted(key + ".npy" for key in shapes):
+            raise ValueError("unexpected numeric archive entries")
+        for entry in entries:
+            shape = shapes[entry.filename[:-4]]
+            # NPY headers have a small bounded allowance beyond float32 data.
+            if entry.file_size > 4 * shape[0] * shape[1] + 4096:
+                raise ValueError("numeric archive decompressed size limit exceeded")
+    with np.load(io.BytesIO(data), allow_pickle=False) as arrays:
+        for key, shape in shapes.items():
+            array = arrays[key]
+            if array.dtype != np.float32 or array.shape != shape or not np.isfinite(array).all():
+                raise ValueError("unexpected embedding dtype, shape or values")
+
+
+def decode_compressed_json(data, spec):
+    if len(data) > spec["max_bytes"]:
+        raise ValueError("compressed JSON size limit exceeded")
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+        decoded = stream.read(spec["max_decoded_bytes"] + 1)
+    if len(decoded) > spec["max_decoded_bytes"]:
+        raise ValueError("decompressed JSON size limit exceeded")
+    content = decoded.decode("utf-8")
+    value = json.loads(content, parse_constant=lambda item: (_ for _ in ()).throw(ValueError(item)))
+    if spec["kind"] == "probe_snapshot":
+        if (not isinstance(value, dict)
+                or set(value) != {"reconstructed_probes_sha256", "key_order_by_kind", "probes"}
+                or len(value["probes"]) != 20550
+                or any(not isinstance(row, dict) or "text" in row for row in value["probes"])):
+            raise ValueError("unexpected source-probe snapshot schema")
+    elif spec["kind"] == "probe_results":
+        expected = {"id", "dense", "support_linked", "document_wide", "bm25"}
+        if (not isinstance(value, list) or len(value) != 20550
+                or any(not isinstance(row, dict) or set(row) != expected for row in value)):
+            raise ValueError("unexpected per-probe result schema")
+    else:
+        raise ValueError("unapproved compressed JSON kind")
+    return content
+
+
+def scan_text(relative_path, content):
+    problems = set()
+
+    def scan(value):
+        for name, pattern in PATTERNS.items():
+            matches = {match.group(0) for match in pattern.finditer(value)}
+            allowed = PUBLIC_SOURCE_MATCHES.get(relative_path, {}).get(name, set())
+            if matches - allowed:
+                problems.add(name)
+
+    scan(content)
+    if relative_path.endswith((".json", ".json.gz", ".ipynb")):
+        # Scan decoded strings too: JSON escaping must not conceal a path or
+        # credential assignment inside a notebook cell or nested JSON value.
+        def visit(value):
+            if isinstance(value, str):
+                scan(value)
+            elif isinstance(value, list):
+                for child in value:
+                    visit(child)
+            elif isinstance(value, dict):
+                for key, child in value.items():
+                    scan(key)
+                    if isinstance(child, str):
+                        scan(key + "=" + json.dumps(child))
+                    visit(child)
+        visit(json.loads(content, parse_constant=lambda item: (_ for _ in ()).throw(ValueError(item))))
+    return sorted(problems)
 
 
 def approved_files():
@@ -81,36 +193,25 @@ def approved_files():
         if any(part.startswith(".") and part not in {".github", ".gitignore"} for part in rel.parts):
             problems.append(f"{rel}: unexpected hidden file")
             continue
+        data = file.read_bytes()
         if rel.as_posix() in NUMERIC_ARCHIVES:
-            import numpy as np
-            if file.stat().st_size > NUMERIC_ARCHIVES[rel.as_posix()]:
-                problems.append(f"{rel}: numeric archive size limit exceeded")
+            try:
+                validate_numeric_archive(data, NUMERIC_ARCHIVES[rel.as_posix()])
+            except (ValueError, OSError, zipfile.BadZipFile) as error:
+                problems.append(f"{rel}: {error}")
                 continue
-            with np.load(file, allow_pickle=False) as arrays:
-                if set(arrays.files) != {"chunks", "views", "queries"}:
-                    problems.append(f"{rel}: unexpected numeric archive entries")
-                    continue
-                expected_rows = {"chunks": 2939, "views": 221, "queries": 60}
-                if any(arrays[k].dtype != np.float32 or arrays[k].shape != (n, 384)
-                       or not np.isfinite(arrays[k]).all() for k, n in expected_rows.items()):
-                    problems.append(f"{rel}: unexpected embedding dtype, shape or values")
-                    continue
-            files.append((rel.as_posix(), file.read_bytes()))
+            files.append((rel.as_posix(), data))
             continue
-        if file.stat().st_size > 1_000_000:
+        compressed = COMPRESSED_JSON.get(rel.as_posix())
+        if not compressed and len(data) > 1_000_000:
             problems.append(f"{rel}: exceeds the text-only release size limit")
             continue
         try:
-            data = file.read_bytes()
-            content = data.decode("utf-8")
-        except UnicodeDecodeError:
-            problems.append(f"{rel}: non-text content")
+            content = decode_compressed_json(data, compressed) if compressed else data.decode("utf-8")
+        except (UnicodeDecodeError, ValueError, OSError) as error:
+            problems.append(f"{rel}: invalid text or compressed JSON: {error}")
             continue
-        for name, pattern in PATTERNS.items():
-            matches = {match.group(0) for match in pattern.finditer(content)}
-            allowed = PUBLIC_SOURCE_MATCHES.get(rel.as_posix(), {}).get(name, set())
-            if matches - allowed:
-                problems.append(f"{rel}: {name}")
+        problems.extend(f"{rel}: {name}" for name in scan_text(rel.as_posix(), content))
         if file.suffix == ".json":
             json.loads(content, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
         if rel.name != "release-manifest.json":
@@ -136,7 +237,7 @@ def main():
     files = approved_files()
     manifest = {
         "project": "QueryTessera",
-        "scope": "Generic code, fictional examples, aggregate historical results and a public TechQA case study with numeric embeddings",
+        "scope": "Generic code, fictional examples, aggregate historical results and public TechQA question and source-retrievability studies with numeric embeddings",
         "manifest_excludes_itself": True,
         "files": [{"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for rel, data in files],
     }

@@ -1,0 +1,6 @@
+{
+  "status": "before any diagnostic embeddings or retrieval scores were computed",
+  "original_lock": "pre-score-protocol-lock-v1.json",
+  "amendment": "Independent code review identified that prepare wrote probes before refusing a mismatched prior freeze. Preparation now computes the bytes and compares the lock before writing. Probe construction, settings, data, scoring and metrics are unchanged.",
+  "verification": "The replacement protocol-lock.json must retain the original probes_sha256."
+}

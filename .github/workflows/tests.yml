@@ -42,3 +42,5 @@ jobs:
           python examples/techqa/replay.py --output /tmp/techqa-data.json
           python examples/techqa/evaluate.py --phase test --data /tmp/techqa-data.json --output /tmp/techqa-results.json
           python -c "import json; from pathlib import Path; assert json.loads(Path('/tmp/techqa-results.json').read_text()) == json.loads(Path('examples/techqa/results.json').read_text())"
+      - run: python -m unittest discover -s examples/source_echo -p 'test_*.py' -v
+      - run: python examples/source_echo/verify_replay.py --data /tmp/techqa-data.json

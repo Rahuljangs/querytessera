@@ -1,0 +1,13 @@
+{
+  "verified_utc": "2026-12-13T07:33:22.929818+00:00",
+  "status": "pass",
+  "imports_original_evaluator_or_querytessera": false,
+  "probe_labels_checked": 20550,
+  "all_dense_and_averaged_rankings_checked": 61650,
+  "bm25_rankings_sample_checked": 302,
+  "group_arm_metric_aggregates_checked": 936,
+  "scope": "Independent centroid construction, every dense/transformed ranking and margin, every recorded group mean and paired win/loss/tie; BM25 sampled; bootstrap intervals not independently replayed.",
+  "results_sha256": "75602e78b15d4d67d17ad1b34ae968d3edf7d0fa5260f6fdcf129f9b0a4ebc2e",
+  "probes_sha256": "948b167b01020c71a13285d23082a7c676bdfdf95689fcc61935b73d5e2d2beb",
+  "verifier_sha256": "87b6ad416fef1f9e5d87760f72555d9613b0c1048523010c4b77e97275ba507a"
+}

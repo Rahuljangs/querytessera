@@ -1,0 +1,20 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "device": "cpu",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "count": 20550,
+  "dimensions": 384,
+  "max_encoded_tokens": 423,
+  "seconds": 92.199329999974,
+  "array_sha256": "94f292d39674bff9e4209d12c9e558489e91287381cf85eb1c64af872189da46",
+  "paid_external_api_usd": 0.0,
+  "versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "querytessera": "0.2.0"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "files": {
+    "audit.py": {
+      "sha256": "7a78c0a2dc0a8f90cf609ae79e58bd1c4bcb8380cd91d6594c6d45c05e316463",
+      "bytes": 20563
+    },
+    "test_audit.py": {
+      "sha256": "9958c95fd113d7ac72759a241ea803ac022ffe8b2014df95f6e92c411f572874",
+      "bytes": 2186
+    },
+    "replay.py": {
+      "sha256": "9ba2a1b8733c62573b3fb916668c2d964dbb04837ec5734c60845f8b0b21501f",
+      "bytes": 4829
+    },
+    "PROTOCOL.md": {
+      "sha256": "97095d11efc1bf533eb57a7370dc91c52f905b5515d10e48607311567bfcf1e0",
+      "bytes": 6248
+    },
+    "protocol-lock.json": {
+      "sha256": "7e358bb48ccc8e0c9db39d485d5dc9097563008c8fbd1222c92ce3ce8f9f9d42",
+      "bytes": 2664
+    },
+    "pre-score-protocol-lock-v1.json": {
+      "sha256": "31bb4f36cd9d1ce44f32fd64cf8991bd83e4e6eb14e71ed20533391c16e57665",
+      "bytes": 2664
+    },
+    "pre-score-amendments.json": {
+      "sha256": "3521b4a0d9fba5db201efa540c64b91bf11d15f875c290599ac42f67e458d567",
+      "bytes": 501
+    },
+    "probe-snapshot.json.gz": {
+      "sha256": "383806b19bb4e08d78b35fcba707f27bbf3a76930b5666f771a7b103519f08cf",
+      "bytes": 557607
+    },
+    "probe-embeddings.npz": {
+      "sha256": "d0e7360a6d35512affd6274e371648455461955c70e161c06c2e729f897493ab",
+      "bytes": 29154287
+    },
+    "embedding-provenance.json": {
+      "sha256": "90cae8dd3220ab1458f118086a4176441a1dcfb043d58b9fb718429730e98f4e",
+      "bytes": 602
+    },
+    "results.json": {
+      "sha256": "75602e78b15d4d67d17ad1b34ae968d3edf7d0fa5260f6fdcf129f9b0a4ebc2e",
+      "bytes": 428188
+    },
+    "per-probe-results.json.gz": {
+      "sha256": "02c25a8bb37d50f6774e484b315a6a0c01f706e46ff3f2565f1e399768343b98",
+      "bytes": 2772435
+    },
+    "requirements.txt": {
+      "sha256": "3aba9556bea743fa12f3ebe5d2c11a34b4f6a345b720703eebcb0e3718b38245",
+      "bytes": 50
+    },
+    "case-audit.json": {
+      "sha256": "17822c8a906f923d947cea70c6d21f293222ffae7e0ec3ab49d2dbca1b85ab37",
+      "bytes": 122535
+    }
+  },
+  "source_text_policy": "Source text is reconstructed from the existing pinned public TechQA snapshot and upstream dataset, not duplicated here.",
+  "data_license": "NVIDIA TechQA-RAG-Eval Apache-2.0; preserve upstream attribution and license from examples/techqa.",
+  "code_license": "MIT (QueryTessera repository license)",
+  "no_private_data": true
+}

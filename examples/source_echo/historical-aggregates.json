@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "status": "historical_author_reported_aggregates_verified_against_private_artifacts",
+  "dataset_label": "private sales-document collection",
+  "release_scope": "Aggregates only. Source text, titles, questions, identifiers, embeddings, and private artifact paths are withheld; readers cannot independently reproduce the private experiment.",
+  "experiment_date": "2026-12-09",
+  "verification_date": "2026-12-13",
+  "sampling": {
+    "corpus_chunks": 9599,
+    "corpus_assets": 2700,
+    "eligible_documents": 143,
+    "sampled_documents": 20,
+    "probes_per_document": 50,
+    "probe_count": 1000,
+    "length_strata": {
+      "short": {
+        "tokens": 12,
+        "count": 500
+      },
+      "long": {
+        "tokens": 40,
+        "count": 500
+      }
+    },
+    "sampled_total_chunks": 136,
+    "sampled_chunks_with_probes": 135,
+    "duplicate_occurrence_probes": 250,
+    "cross_asset_occurrence_probes": 106,
+    "source_formats": {
+      "pdf": 19,
+      "word": 1
+    },
+    "selection": "20 medium-sized documents from 143 eligible documents (5 to 15 chunks), not a representative sample of all 2700 assets. 50 literal body excerpts per selected document: 25 of 12 and 25 of 40 whitespace-delimited tokens. Titles, descriptions and obvious boilerplate excluded from query selection."
+  },
+  "comparison": {
+    "baseline": "Exact flat cosine over all 9599 chunks",
+    "after": "Support-linked question-centroid blending, alpha 0.5",
+    "augmented_documents": 10,
+    "selected_chunks": 66,
+    "updated_chunks": 64,
+    "generated_question_views": 400,
+    "embedding_model": "models/gemini-embedding-001",
+    "embedding_dimensions": 3072,
+    "selection": "Selected with 300 augmented-source development probes. Held-out metrics reserved for this method-selection round; all probes had appeared in earlier diagnostic work. Source documents contributing held-out probes could receive augmentation. The evaluated excerpts did not build the transform."
+  },
+  "metric": "Exact-source-passage occurrence Hit@6: at least one retrieved chunk contains the whole excerpt after whitespace-only normalization. Distinct from strict original chunk ID, source-document identity and answer accuracy.",
+  "cohorts": {
+    "all": {
+      "flat_cosine": {
+        "queries": 1000,
+        "support_hit_at_1": 155,
+        "support_hit_at_6": 358,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 1000,
+        "support_hit_at_1": 281,
+        "support_hit_at_6": 510,
+        "paired_gains_at_6": 176,
+        "paired_losses_at_6": 24
+      }
+    },
+    "development": {
+      "flat_cosine": {
+        "queries": 600,
+        "support_hit_at_1": 121,
+        "support_hit_at_6": 270,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 600,
+        "support_hit_at_1": 204,
+        "support_hit_at_6": 358,
+        "paired_gains_at_6": 101,
+        "paired_losses_at_6": 13
+      }
+    },
+    "held_out": {
+      "flat_cosine": {
+        "queries": 400,
+        "support_hit_at_1": 34,
+        "support_hit_at_6": 88,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 400,
+        "support_hit_at_1": 77,
+        "support_hit_at_6": 152,
+        "paired_gains_at_6": 75,
+        "paired_losses_at_6": 11
+      }
+    },
+    "held_out_augmented_sources": {
+      "flat_cosine": {
+        "queries": 200,
+        "support_hit_at_1": 18,
+        "support_hit_at_6": 46,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 200,
+        "support_hit_at_1": 64,
+        "support_hit_at_6": 118,
+        "paired_gains_at_6": 74,
+        "paired_losses_at_6": 2
+      }
+    },
+    "unmodified_evidence_witness": {
+      "flat_cosine": {
+        "queries": 483,
+        "support_hit_at_1": 94,
+        "support_hit_at_6": 183,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 483,
+        "support_hit_at_1": 76,
+        "support_hit_at_6": 163,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 20
+      }
+    },
+    "held_out_unmodified_evidence_witness": {
+      "flat_cosine": {
+        "queries": 196,
+        "support_hit_at_1": 16,
+        "support_hit_at_6": 42,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 0
+      },
+      "support_linked_query_averaging": {
+        "queries": 196,
+        "support_hit_at_1": 13,
+        "support_hit_at_6": 33,
+        "paired_gains_at_6": 0,
+        "paired_losses_at_6": 9
+      }
+    }
+  },
+  "lexical_control": {
+    "all": {
+      "flat_cosine": {
+        "queries": 1000,
+        "exact_passage_hit_at_6": 358
+      },
+      "document_exemplar_top20": {
+        "queries": 1000,
+        "exact_passage_hit_at_6": 351
+      },
+      "document_bm25_top20_chunk_bm25": {
+        "queries": 1000,
+        "exact_passage_hit_at_6": 959
+      },
+      "global_bm25": {
+        "queries": 1000,
+        "exact_passage_hit_at_6": 969
+      }
+    },
+    "held_out": {
+      "flat_cosine": {
+        "queries": 400,
+        "exact_passage_hit_at_6": 88
+      },
+      "document_exemplar_top20": {
+        "queries": 400,
+        "exact_passage_hit_at_6": 85
+      },
+      "document_bm25_top20_chunk_bm25": {
+        "queries": 400,
+        "exact_passage_hit_at_6": 370
+      },
+      "global_bm25": {
+        "queries": 400,
+        "exact_passage_hit_at_6": 381
+      }
+    }
+  },
+  "selected_only_control": {
+    "probe_count": 500,
+    "candidate_chunks": 66,
+    "exact_passage_hit_at6": {
+      "flat_cosine": 406,
+      "supported_chunk_query_a0p5": 409
+    },
+    "interpretation": "When only the selected documents competed, the count changed 406 to 409. The full-corpus improvement does not establish a comparable gain in separation among those selected sources."
+  },
+  "query_to_source_geometry": {
+    "population": "500 excerpt probes whose original source document was among the ten selected PDFs. Each probe is compared to its original source chunk vector before and after augmentation. These are not all 1,000 probes or corpus-wide vector pairs.",
+    "probe_count": 500,
+    "means": {
+      "flat_cosine": {
+        "source_score": 0.7223051897308898,
+        "source_minus_best_other_document_margin": -0.03130958550892054,
+        "best_exact_minus_sixth_nonexact_margin": -0.015060258523148297
+      },
+      "supported_chunk_query_a0p5": {
+        "source_score": 0.7636589030301565,
+        "source_minus_best_other_document_margin": 0.004016544186911806,
+        "best_exact_minus_sixth_nonexact_margin": 0.015465378544339142
+      }
+    }
+  },
+  "candidate_vector_geometry": {
+    "population": "66 selected chunk vectors, with 1950 cross-document pairs and 195 within-document pairs. This differs from the query-to-source population.",
+    "metrics": {
+      "flat_cosine": {
+        "within_document_pair_count": 195,
+        "between_document_pair_count": 1950,
+        "within_document_mean_cosine": 0.9545030850258781,
+        "between_document_mean_cosine": 0.7983754715311987,
+        "within_minus_between_cosine_gap": 0.1561276134946794,
+        "mean_different_document_centroid_cosine": 0.8310337710950029
+      },
+      "supported_chunk_query_a0p5": {
+        "within_document_pair_count": 195,
+        "between_document_pair_count": 1950,
+        "within_document_mean_cosine": 0.9493532200358525,
+        "between_document_mean_cosine": 0.8110125241396275,
+        "within_minus_between_cosine_gap": 0.138340695896225,
+        "mean_different_document_centroid_cosine": 0.8482675893917357
+      }
+    },
+    "interpretation": "Cross-document cosine increased from 0.7983754715311987 to 0.8110125241396275; the within-minus-between gap fell. This does not show reduced overlap or improved global semantic separation."
+  },
+  "verification": {
+    "source_span_and_query_hash_checks": 1000,
+    "stored_method_query_top6_checks": 13000,
+    "released_cohort_tables_recomputed": 6,
+    "scope": "Recomputed stored ranking hit counts, paired gains/losses, source-span offsets, query hashes and aggregate agreement; no new model or retrieval rerun.",
+    "lexical_control_scope": "BM25 figures match the previously reviewed public aggregate ledger; this follow-up did not independently rerun its scores.",
+    "new_external_api_calls": 0
+  },
+  "limits": [
+    "Source excerpts overlap indexed text by design and favor lexical retrieval.",
+    "These probes are not independent user questions or answer-accuracy labels.",
+    "Repeated probes and linked documents are correlated.",
+    "An exact passage in another document does not establish equal authority, freshness or applicability.",
+    "The transformed documents improved while untouched evidence lost hits.",
+    "A higher source cosine does not establish less crowding or universal improvement."
+  ],
+  "related_public_ledger": "https://github.com/Rahuljangs/querytessera/blob/main/results/private-retrieval.json"
+}
