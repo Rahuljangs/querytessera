@@ -35,8 +35,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12712,
-      "sha256": "78c52d086a03e9d21ba3feeb89117f45c2cca886142e642c9edaa4149f22e111"
+      "bytes": 13022,
+      "sha256": "87f44151fa3d1963d0bbbbfb99c897cae8f6baa0055a920c2766afa1be3d4680"
     },
     {
       "path": "SECURITY.md",
@@ -72,6 +72,11 @@
       "path": "docs/diagrams/architecture.svg",
       "bytes": 15284,
       "sha256": "14204140abf24bbf6fedc25388a28aec463a6424913d628e8dfdd82d3d00cea6"
+    },
+    {
+      "path": "docs/diagrams/overview.svg",
+      "bytes": 68293,
+      "sha256": "3a395f49573c0281716a0f525cc6d1759bc44804baa21cdeb4d8626e67ea6439"
     },
     {
       "path": "docs/evaluation.md",
@@ -370,8 +375,8 @@
     },
     {
       "path": "scripts/package_release.py",
-      "bytes": 14566,
-      "sha256": "8ce0a7ab13f537632f68696e841f537271960da42a7ada5bd84358bef4444679"
+      "bytes": 14600,
+      "sha256": "a70c04ab1ad73a389385893ec585aab39ca9f4e627b679a3c29d8c7b8ab2e809"
     },
     {
       "path": "scripts/plot_results.py",

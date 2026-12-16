@@ -1,6 +1,8 @@
 # QueryTessera
 
-**Give a document the questions that lead back to its evidence.**
+**Index each passage with the questions it can answer. Return the original text so readers can check the evidence.**
+
+![QueryTessera blends a passage vector with questions it can answer, then retrieves the original text. Full-answer hits at five rose from 25 to 27 of 36, tying BM25.](https://raw.githubusercontent.com/Rahuljangs/querytessera/main/docs/diagrams/overview.svg)
 
 QueryTessera is a small research toolkit for **query-aware retrieval**. Source-grounded questions provide additional views of a passage in the language of likely information needs, then change how source chunks compete in vector search. It returns original source evidence. The repository includes the numerical methods, a **runnable public notebook with real embeddings**, a generation prompt and a fictional offline demo.
 

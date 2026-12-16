@@ -50,6 +50,7 @@ APPROVED_FILES = {
     "src/querytessera/index.py", "tests/test_index.py",
     ".github/workflows/tests.yml", ".gitignore", "README.md", "pyproject.toml",
     "CONTRIBUTING.md", "SECURITY.md", "docs/diagrams/architecture.dot", "docs/diagrams/architecture.svg",
+    "docs/diagrams/overview.svg",
     "docs/architecture.md", "docs/evaluation.md", "docs/related-work.md",
     "docs/release-notes.md", "docs/results.md", "examples/demo.py",
     "prompts/generate-query-views.md", "results/private-agent.json",
